@@ -1,0 +1,304 @@
+2026-05-13 14:12:41,929 - INFO - ================================================================================
+2026-05-13 14:12:41,929 - INFO - SDN CONTROLLER DATASET GENERATION
+2026-05-13 14:12:41,930 - INFO - Scenarios: 4, Iterations: 1
+2026-05-13 14:12:41,930 - INFO - ================================================================================
+2026-05-13 14:12:41,947 - INFO - Docker daemon running (version: 28.2.2)
+2026-05-13 14:12:41,947 - INFO - 
+============================================================
+2026-05-13 14:12:41,947 - INFO - SCENARIO 1/4 [1/1]: linear_4n_50M
+2026-05-13 14:12:41,947 - INFO - ============================================================
+2026-05-13 14:12:41,948 - INFO - 
+[ryu] Iteration 1 - Starting...
+2026-05-13 14:12:41,948 - INFO - [ryu] Starting Docker container...
+2026-05-13 14:12:43,157 - INFO - [ryu] Container: ce97a4c18dfa
+2026-05-13 14:12:51,157 - INFO - [ryu] Health check...
+2026-05-13 14:12:51,175 - INFO - 
+[Sample 1] ryu + linear_4n_50M (4 nodes)
+2026-05-13 14:12:51,329 - INFO - [ryu] Starting Mininet...
+2026-05-13 14:12:56,373 - INFO - [ryu] Setup with learning switch rules...
+2026-05-13 14:12:56,829 - INFO - [ryu] Setup complete (standalone mode)
+2026-05-13 14:12:57,834 - INFO - [ryu] Testing connectivity with ARP bootstrap...
+2026-05-13 14:13:00,848 - INFO - [ryu] Connectivity OK at attempt 1
+2026-05-13 14:13:03,875 - INFO - [ryu] Flow setup time measured: 12.36 ms
+2026-05-13 14:13:03,875 - INFO - [ryu] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:13:03,875 - INFO - [ryu] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:13:18,205 - INFO - [ryu] Ping test completed: avg latency=0.06 ms, jitter=0.012 ms
+2026-05-13 14:13:32,333 - INFO - [ryu] TCP test completed: throughput=46542.63 Mbps
+2026-05-13 14:13:44,310 - INFO - [ryu] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:13:47,465 - INFO - [ryu] UDP test completed: packet loss=0.000%
+2026-05-13 14:13:47,478 - INFO - [ryu] FINAL_RESOURCES: CPU=0.21% (P95), MEM=33.41MB (P95), Samples=20
+2026-05-13 14:13:49,675 - INFO - System cleanup...
+2026-05-13 14:13:57,008 - INFO - [Sample 1] SUCCESS
+2026-05-13 14:13:57,009 - INFO - System cleanup...
+2026-05-13 14:14:04,297 - INFO - 
+[floodlight] Iteration 1 - Starting...
+2026-05-13 14:14:04,298 - INFO - [floodlight] Starting Docker container...
+2026-05-13 14:14:05,517 - INFO - [floodlight] Container: e7e5a93ed7c0
+2026-05-13 14:14:15,517 - INFO - [floodlight] Health check...
+2026-05-13 14:14:15,544 - INFO - 
+[Sample 2] floodlight + linear_4n_50M (4 nodes)
+2026-05-13 14:14:15,688 - INFO - [floodlight] Starting Mininet...
+2026-05-13 14:14:20,736 - INFO - [floodlight] Setup with learning switch rules...
+2026-05-13 14:14:21,198 - INFO - [floodlight] Setup complete (standalone mode)
+2026-05-13 14:14:22,204 - INFO - [floodlight] Testing connectivity with ARP bootstrap...
+2026-05-13 14:14:25,250 - INFO - [floodlight] Connectivity OK at attempt 1
+2026-05-13 14:14:28,286 - INFO - [floodlight] Flow setup time measured: 18.09 ms
+2026-05-13 14:14:28,286 - INFO - [floodlight] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:14:28,286 - INFO - [floodlight] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:14:42,621 - INFO - [floodlight] Ping test completed: avg latency=0.057 ms, jitter=0.008 ms
+2026-05-13 14:14:56,741 - INFO - [floodlight] TCP test completed: throughput=44588.67 Mbps
+2026-05-13 14:15:08,712 - INFO - [floodlight] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:15:16,866 - INFO - [floodlight] UDP test completed: packet loss=0.000%
+2026-05-13 14:15:16,867 - INFO - [floodlight] FINAL_RESOURCES: CPU=42.13% (P95), MEM=385.87MB (P95), Samples=20
+2026-05-13 14:15:19,077 - INFO - System cleanup...
+2026-05-13 14:15:26,536 - INFO - [Sample 2] SUCCESS
+2026-05-13 14:15:26,537 - INFO - System cleanup...
+2026-05-13 14:15:33,819 - INFO - 
+[onos] Iteration 1 - Starting...
+2026-05-13 14:15:33,820 - INFO - [onos] Starting Docker container...
+2026-05-13 14:15:35,056 - INFO - [onos] Container: f1c258c93052
+2026-05-13 14:16:20,057 - INFO - [onos] Health check...
+2026-05-13 14:16:20,091 - INFO - 
+[Sample 3] onos + linear_4n_50M (4 nodes)
+2026-05-13 14:16:20,243 - INFO - [onos] Starting Mininet...
+2026-05-13 14:16:25,314 - INFO - [onos] Setup with ONOS fwd app activation...
+2026-05-13 14:16:25,773 - INFO - [onos] Waiting 25s for ONOS startup...
+2026-05-13 14:16:50,778 - INFO - [onos] Activating fwd app...
+2026-05-13 14:16:53,087 - INFO - [onos] fwd app activated
+2026-05-13 14:16:59,094 - INFO - [onos] Testing connectivity with ARP bootstrap...
+2026-05-13 14:17:02,128 - INFO - [onos] Connectivity OK at attempt 1
+2026-05-13 14:17:05,172 - INFO - [onos] Flow setup time measured: 20.45 ms
+2026-05-13 14:17:05,172 - INFO - [onos] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:17:05,173 - INFO - [onos] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:17:19,549 - INFO - [onos] Ping test completed: avg latency=0.065 ms, jitter=0.012 ms
+2026-05-13 14:17:33,674 - INFO - [onos] TCP test completed: throughput=46225.41 Mbps
+2026-05-13 14:17:45,601 - INFO - [onos] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:17:48,797 - INFO - [onos] UDP test completed: packet loss=0.000%
+2026-05-13 14:17:48,798 - INFO - [onos] FINAL_RESOURCES: CPU=11.29% (P95), MEM=809.8MB (P95), Samples=20
+2026-05-13 14:17:51,032 - INFO - System cleanup...
+2026-05-13 14:17:58,529 - INFO - [Sample 3] SUCCESS
+2026-05-13 14:17:58,530 - INFO - System cleanup...
+2026-05-13 14:18:05,822 - INFO - 
+============================================================
+2026-05-13 14:18:05,822 - INFO - SCENARIO 2/4 [1/1]: tree
+2026-05-13 14:18:05,823 - INFO - ============================================================
+2026-05-13 14:18:05,823 - INFO - 
+[ryu] Iteration 1 - Starting...
+2026-05-13 14:18:05,823 - INFO - [ryu] Starting Docker container...
+2026-05-13 14:18:07,065 - INFO - [ryu] Container: fe1f42075d08
+2026-05-13 14:18:15,065 - INFO - [ryu] Health check...
+2026-05-13 14:18:15,084 - INFO - 
+[Sample 4] ryu + tree (4 nodes)
+2026-05-13 14:18:15,677 - INFO - [ryu] Starting Mininet...
+2026-05-13 14:18:20,806 - INFO - [ryu] Setup with learning switch rules...
+2026-05-13 14:18:21,973 - INFO - [ryu] Setup complete (standalone mode)
+2026-05-13 14:18:22,980 - INFO - [ryu] Testing connectivity with ARP bootstrap...
+2026-05-13 14:18:26,005 - INFO - [ryu] Connectivity OK at attempt 1
+2026-05-13 14:18:29,035 - INFO - [ryu] Flow setup time measured: 16.04 ms
+2026-05-13 14:18:29,036 - INFO - [ryu] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:18:29,036 - INFO - [ryu] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:18:43,389 - INFO - [ryu] Ping test completed: avg latency=0.081 ms, jitter=0.023 ms
+2026-05-13 14:18:47,516 - INFO - [ryu] TCP test completed: throughput=0.00 Mbps
+2026-05-13 14:18:52,639 - INFO - [ryu] UDP test completed: packet loss=0.000%
+2026-05-13 14:19:09,538 - INFO - [ryu] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:19:09,540 - INFO - [ryu] FINAL_RESOURCES: CPU=2.48% (P95), MEM=34.19MB (P95), Samples=20
+2026-05-13 14:19:12,348 - INFO - System cleanup...
+2026-05-13 14:19:19,738 - INFO - [Sample 4] SUCCESS
+2026-05-13 14:19:19,739 - INFO - System cleanup...
+2026-05-13 14:19:23,090 - INFO - Interrupted
+2026-05-13 14:19:23,092 - INFO - Partial dataset saved: /media/dzaky/Data/TESISASLI/data/sdn_dataset_ahp_batchtestx.csv
+2026-05-13 14:21:53,081 - INFO - ================================================================================
+2026-05-13 14:21:53,081 - INFO - SDN CONTROLLER DATASET GENERATION
+2026-05-13 14:21:53,081 - INFO - Scenarios: 4, Iterations: 1
+2026-05-13 14:21:53,081 - INFO - ================================================================================
+2026-05-13 14:21:53,098 - INFO - Docker daemon running (version: 28.2.2)
+2026-05-13 14:21:53,098 - INFO - 
+============================================================
+2026-05-13 14:21:53,098 - INFO - SCENARIO 1/4 [1/1]: linear_4n_50M
+2026-05-13 14:21:53,098 - INFO - ============================================================
+2026-05-13 14:21:53,098 - INFO - 
+[ryu] Iteration 1 - Starting...
+2026-05-13 14:21:53,098 - INFO - [ryu] Starting Docker container...
+2026-05-13 14:21:54,308 - INFO - [ryu] Container: c0f15f6b17f5
+2026-05-13 14:22:02,308 - INFO - [ryu] Health check...
+2026-05-13 14:22:02,327 - INFO - 
+[Sample 1] ryu + linear_4n_50M (4 nodes)
+2026-05-13 14:22:02,491 - INFO - [ryu] Starting Mininet...
+2026-05-13 14:22:07,538 - INFO - [ryu] Setup with learning switch rules...
+2026-05-13 14:22:07,996 - INFO - [ryu] Setup complete (standalone mode)
+2026-05-13 14:22:09,002 - INFO - [ryu] Testing connectivity with ARP bootstrap...
+2026-05-13 14:22:12,026 - INFO - [ryu] Connectivity OK at attempt 1
+2026-05-13 14:22:15,070 - INFO - [ryu] Flow setup time measured: 19.7 ms
+2026-05-13 14:22:15,071 - INFO - [ryu] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:22:15,071 - INFO - [ryu] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:22:29,437 - INFO - [ryu] Ping test completed: avg latency=0.076 ms, jitter=0.011 ms
+2026-05-13 14:22:43,563 - INFO - [ryu] TCP test completed: throughput=45332.99 Mbps
+2026-05-13 14:22:55,514 - INFO - [ryu] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:22:58,694 - INFO - [ryu] UDP test completed: packet loss=0.000%
+2026-05-13 14:22:58,706 - INFO - [ryu] FINAL_RESOURCES: CPU=0.16% (P95), MEM=33.41MB (P95), Samples=20
+2026-05-13 14:23:00,922 - INFO - System cleanup...
+2026-05-13 14:23:08,264 - INFO - [Sample 1] SUCCESS
+2026-05-13 14:23:08,265 - INFO - System cleanup...
+2026-05-13 14:23:15,557 - INFO - 
+[floodlight] Iteration 1 - Starting...
+2026-05-13 14:23:15,558 - INFO - [floodlight] Starting Docker container...
+2026-05-13 14:23:16,807 - INFO - [floodlight] Container: 38ee776b965f
+2026-05-13 14:23:26,807 - INFO - [floodlight] Health check...
+2026-05-13 14:23:26,825 - INFO - 
+[Sample 2] floodlight + linear_4n_50M (4 nodes)
+2026-05-13 14:23:26,969 - INFO - [floodlight] Starting Mininet...
+2026-05-13 14:23:32,015 - INFO - [floodlight] Setup with learning switch rules...
+2026-05-13 14:23:32,478 - INFO - [floodlight] Setup complete (standalone mode)
+2026-05-13 14:23:33,484 - INFO - [floodlight] Testing connectivity with ARP bootstrap...
+2026-05-13 14:23:36,535 - INFO - [floodlight] Connectivity OK at attempt 1
+2026-05-13 14:23:39,584 - INFO - [floodlight] Flow setup time measured: 21.79 ms
+2026-05-13 14:23:39,585 - INFO - [floodlight] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:23:39,585 - INFO - [floodlight] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:23:53,917 - INFO - [floodlight] Ping test completed: avg latency=0.058 ms, jitter=0.01 ms
+2026-05-13 14:24:08,042 - INFO - [floodlight] TCP test completed: throughput=44431.93 Mbps
+2026-05-13 14:24:20,022 - INFO - [floodlight] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:24:28,163 - INFO - [floodlight] UDP test completed: packet loss=0.000%
+2026-05-13 14:24:28,164 - INFO - [floodlight] FINAL_RESOURCES: CPU=34.07% (P95), MEM=334.98MB (P95), Samples=20
+2026-05-13 14:24:30,375 - INFO - System cleanup...
+2026-05-13 14:24:37,794 - INFO - [Sample 2] SUCCESS
+2026-05-13 14:24:37,794 - INFO - System cleanup...
+2026-05-13 14:24:45,083 - INFO - 
+[onos] Iteration 1 - Starting...
+2026-05-13 14:24:45,084 - INFO - [onos] Starting Docker container...
+2026-05-13 14:24:46,344 - INFO - [onos] Container: 7805330c88e3
+2026-05-13 14:25:31,344 - INFO - [onos] Health check...
+2026-05-13 14:25:31,365 - INFO - 
+[Sample 3] onos + linear_4n_50M (4 nodes)
+2026-05-13 14:25:31,583 - INFO - [onos] Starting Mininet...
+2026-05-13 14:25:36,641 - INFO - [onos] Setup with ONOS fwd app activation...
+2026-05-13 14:25:37,112 - INFO - [onos] Waiting 25s for ONOS startup...
+2026-05-13 14:26:02,113 - INFO - [onos] Activating fwd app...
+2026-05-13 14:26:04,497 - INFO - [onos] fwd app activated
+2026-05-13 14:26:10,503 - INFO - [onos] Testing connectivity with ARP bootstrap...
+2026-05-13 14:26:13,551 - INFO - [onos] Connectivity OK at attempt 1
+2026-05-13 14:26:16,588 - INFO - [onos] Flow setup time measured: 12.66 ms
+2026-05-13 14:26:16,588 - INFO - [onos] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:26:16,588 - INFO - [onos] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:26:30,909 - INFO - [onos] Ping test completed: avg latency=0.072 ms, jitter=0.005 ms
+2026-05-13 14:26:45,035 - INFO - [onos] TCP test completed: throughput=45802.48 Mbps
+2026-05-13 14:26:57,030 - INFO - [onos] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:27:00,158 - INFO - [onos] UDP test completed: packet loss=0.000%
+2026-05-13 14:27:00,160 - INFO - [onos] FINAL_RESOURCES: CPU=8.75% (P95), MEM=854.24MB (P95), Samples=20
+2026-05-13 14:27:02,361 - INFO - System cleanup...
+2026-05-13 14:27:09,827 - INFO - [Sample 3] SUCCESS
+2026-05-13 14:27:09,828 - INFO - System cleanup...
+2026-05-13 14:27:17,114 - INFO - 
+============================================================
+2026-05-13 14:27:17,114 - INFO - SCENARIO 2/4 [1/1]: tree
+2026-05-13 14:27:17,115 - INFO - ============================================================
+2026-05-13 14:27:17,115 - INFO - 
+[ryu] Iteration 1 - Starting...
+2026-05-13 14:27:17,116 - INFO - [ryu] Starting Docker container...
+2026-05-13 14:27:18,343 - INFO - [ryu] Container: cf15be6956a1
+2026-05-13 14:27:26,344 - INFO - [ryu] Health check...
+2026-05-13 14:27:26,361 - INFO - 
+[Sample 4] ryu + tree (4 nodes)
+2026-05-13 14:27:26,929 - INFO - [ryu] Starting Mininet...
+2026-05-13 14:27:32,035 - INFO - [ryu] Setup with learning switch rules...
+2026-05-13 14:27:33,193 - INFO - [ryu] Setup complete (standalone mode)
+2026-05-13 14:27:34,199 - INFO - [ryu] Testing connectivity with ARP bootstrap...
+2026-05-13 14:27:37,231 - INFO - [ryu] Connectivity OK at attempt 1
+2026-05-13 14:27:40,273 - INFO - [ryu] Flow setup time measured: 18.66 ms
+2026-05-13 14:27:40,274 - INFO - [ryu] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:27:40,274 - INFO - [ryu] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:27:54,621 - INFO - [ryu] Ping test completed: avg latency=0.08 ms, jitter=0.01 ms
+2026-05-13 14:27:58,749 - INFO - [ryu] TCP test completed: throughput=0.00 Mbps
+2026-05-13 14:28:03,876 - INFO - [ryu] UDP test completed: packet loss=0.000%
+2026-05-13 14:28:20,783 - INFO - [ryu] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:28:20,785 - INFO - [ryu] FINAL_RESOURCES: CPU=2.15% (P95), MEM=34.21MB (P95), Samples=20
+2026-05-13 14:28:23,425 - INFO - System cleanup...
+2026-05-13 14:28:27,765 - INFO - Interrupted
+2026-05-13 14:28:27,766 - ERROR - Error: 'NoneType' object has no attribute 'delete'
+2026-05-13 14:28:27,776 - ERROR - Traceback (most recent call last):
+  File "/media/dzaky/Data/TESISASLI/code/codeICCRAIDS-lite.py", line 857, in generate_sample
+    time.sleep(5)
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/dzaky/Data/TESISASLI/code/codeICCRAIDS-lite.py", line 959, in main
+    success = generate_sample(ctrl_name, ctrl_process, port, scenario, sample_id, all_samples, ctrl_info, iter_num + 1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/dzaky/Data/TESISASLI/code/codeICCRAIDS-lite.py", line 890, in generate_sample
+    net.stop()
+  File "/media/dzaky/Data/TESISASLI/code/sdn-env/lib/python3.12/site-packages/mininet/net.py", line 575, in stop
+    link.stop()
+  File "/media/dzaky/Data/TESISASLI/code/sdn-env/lib/python3.12/site-packages/mininet/link.py", line 507, in stop
+    self.delete()
+  File "/media/dzaky/Data/TESISASLI/code/sdn-env/lib/python3.12/site-packages/mininet/link.py", line 500, in delete
+    self.intf1.delete()
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'delete'
+
+2026-05-13 14:30:58,716 - INFO - ================================================================================
+2026-05-13 14:30:58,716 - INFO - SDN CONTROLLER DATASET GENERATION
+2026-05-13 14:30:58,716 - INFO - Scenarios: 4, Iterations: 1
+2026-05-13 14:30:58,716 - INFO - ================================================================================
+2026-05-13 14:30:58,734 - INFO - Docker daemon running (version: 28.2.2)
+2026-05-13 14:30:58,734 - INFO - 
+============================================================
+2026-05-13 14:30:58,734 - INFO - SCENARIO 1/4 [1/1]: linear_4n_50M
+2026-05-13 14:30:58,734 - INFO - ============================================================
+2026-05-13 14:30:58,734 - INFO - 
+[ryu] Iteration 1 - Starting...
+2026-05-13 14:30:58,734 - INFO - [ryu] Starting Docker container...
+2026-05-13 14:30:59,958 - INFO - [ryu] Container: 2bce3569d681
+2026-05-13 14:31:07,959 - INFO - [ryu] Health check...
+2026-05-13 14:31:07,981 - INFO - 
+[Sample 1] ryu + linear_4n_50M (4 nodes)
+2026-05-13 14:31:08,159 - INFO - [ryu] Starting Mininet...
+2026-05-13 14:31:10,638 - INFO - Interrupted
+2026-05-13 14:31:10,825 - INFO - System cleanup...
+2026-05-13 14:31:28,183 - INFO - ================================================================================
+2026-05-13 14:31:28,183 - INFO - SDN CONTROLLER DATASET GENERATION
+2026-05-13 14:31:28,183 - INFO - Scenarios: 4, Iterations: 1
+2026-05-13 14:31:28,183 - INFO - ================================================================================
+2026-05-13 14:31:28,200 - INFO - Docker daemon running (version: 28.2.2)
+2026-05-13 14:31:28,201 - INFO - 
+============================================================
+2026-05-13 14:31:28,201 - INFO - SCENARIO 1/4 [1/1]: tree
+2026-05-13 14:31:28,201 - INFO - ============================================================
+2026-05-13 14:31:28,201 - INFO - 
+[ryu] Iteration 1 - Starting...
+2026-05-13 14:31:28,201 - INFO - [ryu] Starting Docker container...
+2026-05-13 14:31:29,449 - INFO - [ryu] Container: 6f965759de70
+2026-05-13 14:31:37,449 - INFO - [ryu] Health check...
+2026-05-13 14:31:37,475 - INFO - 
+[Sample 1] ryu + tree (4 nodes)
+2026-05-13 14:31:38,003 - INFO - [ryu] Starting Mininet...
+2026-05-13 14:31:43,111 - INFO - [ryu] Setup with learning switch rules...
+2026-05-13 14:31:44,265 - INFO - [ryu] Setup complete (standalone mode)
+2026-05-13 14:31:45,267 - INFO - [ryu] Testing connectivity with ARP bootstrap...
+2026-05-13 14:31:48,299 - INFO - [ryu] Connectivity OK at attempt 1
+2026-05-13 14:31:51,322 - INFO - [ryu] Flow setup time measured: 12.16 ms
+2026-05-13 14:31:51,323 - INFO - [ryu] Resource monitoring (40s) - HYBRID...
+2026-05-13 14:31:51,323 - INFO - [ryu] RESOURCE_MONITOR: Starting 40s collection (interval=0.5s)
+2026-05-13 14:32:05,693 - INFO - [ryu] Ping test completed: avg latency=0.076 ms, jitter=0.015 ms
+2026-05-13 14:32:11,009 - WARNING - [ryu] TCP JSON error: 'sum_sent', stdout={
+	"start":	{
+		"connected":	[],
+		"version":	"iperf 3.16",
+		"system_info":	"Linux dzaky-GACOR 6.8.0-51-generic #52-Ubuntu SMP PREEMPT_DYNAMIC Thu Dec  5 13:09:44 UTC 2024 x86_64"
+	},
+	"intervals":	[],
+	"end":	{
+	},
+	"error":	"unable to connect to server - server may have stopped running or use a d
+2026-05-13 14:32:11,320 - INFO - [ryu] TCP test completed: throughput=0.00 Mbps
+2026-05-13 14:32:16,446 - INFO - [ryu] UDP test completed: packet loss=0.000%
+2026-05-13 14:32:31,839 - INFO - [ryu] RESOURCE_MONITOR: Collected 20 samples out of ~80
+2026-05-13 14:32:31,851 - INFO - [ryu] FINAL_RESOURCES: CPU=1.75% (P95), MEM=34.18MB (P95), Samples=20
+2026-05-13 14:32:34,433 - INFO - System cleanup...
+2026-05-13 14:32:41,770 - INFO - [Sample 1] SUCCESS
+2026-05-13 14:32:41,771 - INFO - System cleanup...
+2026-05-13 14:32:49,066 - INFO - 
+[floodlight] Iteration 1 - Starting...
+2026-05-13 14:32:49,066 - INFO - [floodlight] Starting Docker container...
+2026-05-13 14:32:49,139 - INFO - Interrupted
+2026-05-13 14:32:49,141 - INFO - Partial dataset saved: /media/dzaky/Data/TESISASLI/data/sdn_dataset_ahp_batchtestx.csv

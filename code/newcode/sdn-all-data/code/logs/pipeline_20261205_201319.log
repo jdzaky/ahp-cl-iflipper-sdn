@@ -1,0 +1,1046 @@
+==================================================
+Memulai Pipeline Eksperimen SDN: Sat Dec  5 08:13:19 PM WIB 2026
+==================================================
+
+[20:13:19] >>> Menjalankan: 01_simulate_and_label_ahp.py
+usage: 01_simulate_and_label_ahp.py [-h] --topology
+                                    {linear,mesh,ring,star,tree} [--run RUN]
+01_simulate_and_label_ahp.py: error: the following arguments are required: --topology
+[20:13:20] <<< Selesai: 01_simulate_and_label_ahp.py (Durasi: 1s)
+
+[20:13:20] >>> Menjalankan: 02_confident_learning_iflipper.py
+2026-12-05 20:13:21,779 - INFO - ============================================================
+2026-12-05 20:13:21,779 - INFO - PIPELINE: CONFIDENT LEARNING + IFLIPPER (REVISED)
+2026-12-05 20:13:21,779 - INFO - ============================================================
+2026-12-05 20:13:21,788 - INFO - Loaded 1050 samples from dataset_A_ahp.csv
+2026-12-05 20:13:21,789 - INFO - Original dataset: 1050 samples
+2026-12-05 20:13:21,789 - INFO - 
+============================================================
+2026-12-05 20:13:21,789 - INFO - Stage 1: CONFIDENT LEARNING (REVISED)
+2026-12-05 20:13:21,789 - INFO - ============================================================
+2026-12-05 20:13:21,789 - INFO - ============================================================
+2026-12-05 20:13:21,789 - INFO - FAIR CONFIDENT LEARNING (REVISED - Iterative Progressive)
+2026-12-05 20:13:21,789 - INFO - ============================================================
+2026-12-05 20:13:21,794 - INFO - Total samples: 1050
+2026-12-05 20:13:21,794 - INFO - Privileged (B): 804 | Disadvantaged (A): 246
+2026-12-05 20:13:21,794 - INFO - Estimated clean: 630
+2026-12-05 20:13:21,822 - INFO - Epoch   1/50 | New noisy:   69 | Total noisy:   69 | Clean remaining:  981
+2026-12-05 20:13:21,846 - INFO - Epoch   2/50 | New noisy:   38 | Total noisy:  107 | Clean remaining:  943
+2026-12-05 20:13:21,872 - INFO - Epoch   3/50 | New noisy:   44 | Total noisy:  151 | Clean remaining:  899
+2026-12-05 20:13:21,897 - INFO - Epoch   4/50 | New noisy:   27 | Total noisy:  178 | Clean remaining:  872
+2026-12-05 20:13:21,924 - INFO - Epoch   5/50 | New noisy:   24 | Total noisy:  202 | Clean remaining:  848
+2026-12-05 20:13:21,974 - INFO - Converged at epoch 7
+2026-12-05 20:13:21,976 - INFO - 
+Confident Learning detected 217 noisy samples (20.7%)
+2026-12-05 20:13:21,976 - INFO - Clean samples remaining: 833
+2026-12-05 20:13:21,977 - INFO - Removed 217 noisy samples, kept 833
+2026-12-05 20:13:21,999 - INFO - Clean dataset saved: /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/data/dataset_clean_after_cl.csv
+2026-12-05 20:13:21,999 - INFO - 
+============================================================
+2026-12-05 20:13:21,999 - INFO - Stage 2: IFLIPPER (REVISED Multi-Class)
+2026-12-05 20:13:21,999 - INFO - ============================================================
+2026-12-05 20:13:21,999 - INFO - ============================================================
+2026-12-05 20:13:21,999 - INFO - IFLIPPER: Individual Fairness (REVISED - Multi-Class Greedy)
+2026-12-05 20:13:21,999 - INFO - ============================================================
+2026-12-05 20:13:22,004 - INFO - Classes: ['floodlight' 'onos' 'ryu'] (n=3)
+2026-12-05 20:13:22,004 - INFO - Generating similarity matrix for 833 samples...
+2026-12-05 20:13:22,131 - INFO - iFlipper Multi-Class: Initial error=1118.00, edges=2792, budget=111.80 (10%)
+2026-12-05 20:13:22,964 - INFO -   Flip 1: idx=333 2->0 (reduction=9.000), error=1109.00
+2026-12-05 20:13:23,801 - INFO -   Flip 2: idx=33 0->2 (reduction=8.000), error=1101.00
+2026-12-05 20:13:24,641 - INFO -   Flip 3: idx=66 2->0 (reduction=8.000), error=1093.00
+2026-12-05 20:13:25,485 - INFO -   Flip 4: idx=216 0->2 (reduction=8.000), error=1085.00
+2026-12-05 20:13:26,315 - INFO -   Flip 5: idx=555 0->2 (reduction=8.000), error=1077.00
+2026-12-05 20:13:27,152 - INFO -   Flip 6: idx=107 0->2 (reduction=7.000), error=1070.00
+2026-12-05 20:13:27,986 - INFO -   Flip 7: idx=281 0->2 (reduction=9.000), error=1061.00
+2026-12-05 20:13:28,747 - INFO -   Flip 8: idx=250 0->2 (reduction=7.000), error=1054.00
+2026-12-05 20:13:29,318 - INFO -   Flip 9: idx=475 0->2 (reduction=7.000), error=1047.00
+2026-12-05 20:13:29,826 - INFO -   Flip 10: idx=530 0->2 (reduction=7.000), error=1040.00
+2026-12-05 20:13:48,464 - INFO -   Flip 50: idx=258 0->2 (reduction=5.000), error=807.00
+2026-12-05 20:14:12,205 - INFO -   Flip 100: idx=701 2->1 (reduction=4.000), error=580.00
+2026-12-05 20:14:36,166 - INFO -   Flip 150: idx=19 0->2 (reduction=2.000), error=406.00
+2026-12-05 20:15:00,176 - INFO -   Flip 200: idx=371 0->2 (reduction=3.000), error=287.00
+2026-12-05 20:15:16,923 - INFO - No positive reduction found at iteration 235
+2026-12-05 20:15:16,978 - INFO - iFlipper: 234 labels flipped, error 1118.00->224.00
+2026-12-05 20:15:16,978 - INFO - iFlipper: 234 labels modified for fairness
+2026-12-05 20:15:16,988 - INFO - Fair dataset saved: /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/data/dataset_B_ground_truth.csv
+2026-12-05 20:15:16,989 - INFO - 
+Results saved: /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/02_pipeline_summary.json
+2026-12-05 20:15:16,989 - INFO - 
+============================================================
+2026-12-05 20:15:16,989 - INFO - PIPELINE SUMMARY
+2026-12-05 20:15:16,989 - INFO - ============================================================
+2026-12-05 20:15:16,989 - INFO - Original (AHP): 1050
+2026-12-05 20:15:16,989 - INFO - After CL:       833
+2026-12-05 20:15:16,989 - INFO - After iFlipper: 833
+[20:15:17] <<< Selesai: 02_confident_learning_iflipper.py (Durasi: 117s)
+
+[20:15:17] >>> Menjalankan: 03_cv_f1_paired_ttest.py
+2026-12-05 20:15:18,124 - INFO - ======================================================================
+2026-12-05 20:15:18,124 - INFO - EVALUASI - RF, DT, SVM: accuracy, macro-precision, macro-recall, weighted F1
+2026-12-05 20:15:18,124 - INFO - Paired t-test (two-sided) + 95% CI, koreksi Holm atas 12 uji
+2026-12-05 20:15:18,124 - INFO - Scaling: StandardScaler di dalam Pipeline, fit per-fold (revisi)
+2026-12-05 20:15:18,124 - INFO - ======================================================================
+2026-12-05 20:15:18,134 - INFO - Dataset A (AHP) : 1050 sampel
+2026-12-05 20:15:18,134 - INFO - Dataset B (GT)  : 833 sampel
+2026-12-05 20:15:18,134 - INFO - Catatan: pemasangan skor hanya berdasarkan indeks fold (data uji kedua fold tidak identik).
+2026-12-05 20:15:18,134 - INFO - SD skor fold    : ddof=1
+2026-12-05 20:15:18,136 - INFO - Kelas label     : ['floodlight', 'onos', 'ryu']
+2026-12-05 20:15:18,136 - INFO - 
+=== 5-FOLD CV, 4 METRIK x 3 MODEL ===
+2026-12-05 20:15:22,596 - INFO - 
+  [Random Forest]
+2026-12-05 20:15:22,596 - INFO -   Accuracy         A=0.4248±0.0869  B=0.8246±0.0729  D_bar=0.3998  t(4)=8.3610  p=0.0011  p_Holm=0.0112  95% CI=[0.2671, 0.5326]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Macro-precision  A=0.4564±0.1260  B=0.8300±0.0965  D_bar=0.3736  t(4)=5.9175  p=0.0041  p_Holm=0.0140  95% CI=[0.1983, 0.5489]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Macro-recall     A=0.4283±0.0815  B=0.8076±0.0925  D_bar=0.3793  t(4)=6.1441  p=0.0036  p_Holm=0.0140  95% CI=[0.2079, 0.5506]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Weighted F1      A=0.4049±0.1028  B=0.8224±0.0733  D_bar=0.4175  t(4)=7.8878  p=0.0014  p_Holm=0.0112  95% CI=[0.2706, 0.5645]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO - 
+  [Decision Tree]
+2026-12-05 20:15:22,597 - INFO -   Accuracy         A=0.4305±0.0867  B=0.7453±0.0782  D_bar=0.3148  t(4)=7.4801  p=0.0017  p_Holm=0.0112  95% CI=[0.1980, 0.4317]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Macro-precision  A=0.4637±0.1245  B=0.7523±0.0937  D_bar=0.2886  t(4)=6.0492  p=0.0038  p_Holm=0.0140  95% CI=[0.1561, 0.4211]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Macro-recall     A=0.4308±0.0828  B=0.7471±0.0744  D_bar=0.3163  t(4)=6.1753  p=0.0035  p_Holm=0.0140  95% CI=[0.1741, 0.4585]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Weighted F1      A=0.4222±0.0928  B=0.7464±0.0734  D_bar=0.3241  t(4)=7.7875  p=0.0015  p_Holm=0.0112  95% CI=[0.2086, 0.4397]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO - 
+  [SVM]
+2026-12-05 20:15:22,597 - INFO -   Accuracy         A=0.4448±0.0822  B=0.8113±0.0814  D_bar=0.3666  t(4)=9.1825  p=0.0008  p_Holm=0.0094  95% CI=[0.2557, 0.4774]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Macro-precision  A=0.4666±0.1183  B=0.8045±0.1057  D_bar=0.3378  t(4)=6.5770  p=0.0028  p_Holm=0.0138  95% CI=[0.1952, 0.4805]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Macro-recall     A=0.4501±0.0761  B=0.7871±0.0907  D_bar=0.3370  t(4)=8.1515  p=0.0012  p_Holm=0.0112  95% CI=[0.2222, 0.4518]  (5/5 folds up)
+2026-12-05 20:15:22,597 - INFO -   Weighted F1      A=0.4088±0.1106  B=0.8085±0.0845  D_bar=0.3996  t(4)=8.8793  p=0.0009  p_Holm=0.0098  95% CI=[0.2747, 0.5246]  (5/5 folds up)
+2026-12-05 20:15:22,614 - INFO - 
+======================================================================
+2026-12-05 20:15:22,614 - INFO - RINGKASAN (D_bar = Dataset B - Dataset A)
+2026-12-05 20:15:22,614 - INFO - ======================================================================
+2026-12-05 20:15:22,614 - INFO - Model         Metrik           A (mean±SD)      B (mean±SD)         D_bar     t(4)       p   p_Holm                95% CI
+2026-12-05 20:15:22,614 - INFO - -------------------------------------------------------------------------------------------------------------------------
+2026-12-05 20:15:22,614 - INFO - Random Forest Accuracy         0.4248±0.0869   0.8246±0.0729     0.3998   8.3610  0.0011   0.0112      [0.2671, 0.5326]
+2026-12-05 20:15:22,614 - INFO - Random Forest Macro-precision  0.4564±0.1260   0.8300±0.0965     0.3736   5.9175  0.0041   0.0140      [0.1983, 0.5489]
+2026-12-05 20:15:22,614 - INFO - Random Forest Macro-recall     0.4283±0.0815   0.8076±0.0925     0.3793   6.1441  0.0036   0.0140      [0.2079, 0.5506]
+2026-12-05 20:15:22,614 - INFO - Random Forest Weighted F1      0.4049±0.1028   0.8224±0.0733     0.4175   7.8878  0.0014   0.0112      [0.2706, 0.5645]
+2026-12-05 20:15:22,614 - INFO - Decision Tree Accuracy         0.4305±0.0867   0.7453±0.0782     0.3148   7.4801  0.0017   0.0112      [0.1980, 0.4317]
+2026-12-05 20:15:22,614 - INFO - Decision Tree Macro-precision  0.4637±0.1245   0.7523±0.0937     0.2886   6.0492  0.0038   0.0140      [0.1561, 0.4211]
+2026-12-05 20:15:22,614 - INFO - Decision Tree Macro-recall     0.4308±0.0828   0.7471±0.0744     0.3163   6.1753  0.0035   0.0140      [0.1741, 0.4585]
+2026-12-05 20:15:22,614 - INFO - Decision Tree Weighted F1      0.4222±0.0928   0.7464±0.0734     0.3241   7.7875  0.0015   0.0112      [0.2086, 0.4397]
+2026-12-05 20:15:22,614 - INFO - SVM           Accuracy         0.4448±0.0822   0.8113±0.0814     0.3666   9.1825  0.0008   0.0094      [0.2557, 0.4774]
+2026-12-05 20:15:22,614 - INFO - SVM           Macro-precision  0.4666±0.1183   0.8045±0.1057     0.3378   6.5770  0.0028   0.0138      [0.1952, 0.4805]
+2026-12-05 20:15:22,614 - INFO - SVM           Macro-recall     0.4501±0.0761   0.7871±0.0907     0.3370   8.1515  0.0012   0.0112      [0.2222, 0.4518]
+2026-12-05 20:15:22,614 - INFO - SVM           Weighted F1      0.4088±0.1106   0.8085±0.0845     0.3996   8.8793  0.0009   0.0098      [0.2747, 0.5246]
+2026-12-05 20:15:22,614 - INFO - 
+Uji dengan p < 0.05: 12/12 tanpa koreksi, 12/12 setelah koreksi Holm.
+2026-12-05 20:15:22,614 - INFO - Catatan: angka acuan lama (scaling global sebelum CV) tidak lagi dipakai sebagai sanity check karena skema scaling telah berubah (fit per-fold).
+2026-12-05 20:15:22,615 - INFO - 
+Hasil lengkap : /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/03_metrics_paired_ttest_results.json
+2026-12-05 20:15:22,615 - INFO - Skor per fold : /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/03_per_fold_scores.csv
+2026-12-05 20:15:22,615 - INFO - Ringkasan     : /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/03_metrics_summary.csv
+2026-12-05 20:15:22,615 - INFO - Baris LaTeX   : /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/03_latex_rows.tex
+[20:15:23] <<< Selesai: 03_cv_f1_paired_ttest.py (Durasi: 6s)
+
+[20:15:23] >>> Menjalankan: 04_fairness_metrics.py
+2026-12-05 20:15:24,386 - INFO - Starting evaluation...
+2026-12-05 20:15:24,386 - INFO - ============================================================
+2026-12-05 20:15:24,386 - INFO - DATASET EVALUATION: Comparing Dataset A vs Dataset B
+2026-12-05 20:15:24,386 - INFO - ============================================================
+2026-12-05 20:15:24,391 - INFO - Loaded 1050 samples from dataset_A_ahp.csv
+2026-12-05 20:15:24,396 - INFO - Loaded 833 samples from dataset_B_ground_truth.csv
+2026-12-05 20:15:24,396 - INFO - 
+--- Dataset A (AHP Labels), hold-out tunggal seed=42 ---
+2026-12-05 20:15:24,681 - INFO - Dataset A (seed=42) - RF Accuracy:  0.5857
+2026-12-05 20:15:24,681 - INFO - Dataset A (seed=42) - RF Precision: 0.5908
+2026-12-05 20:15:24,681 - INFO - Dataset A (seed=42) - RF Recall:    0.5857
+2026-12-05 20:15:24,681 - INFO - Dataset A (seed=42) - RF F1-Score:  0.5836
+2026-12-05 20:15:24,682 - INFO - 
+--- Fairness Metrics (Dataset A, seed=42, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:24,717 - INFO -   [SPD] worst-case=0.7382 (kelas: onos) | mean=0.4921 | Fair: False [pelengkap]
+2026-12-05 20:15:24,717 - INFO -   [DI]  worst-case=5.0985 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:24,717 - INFO -   [EOD] worst-case=0.6034 (kelas: floodlight) | mean=0.5121 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:24,717 - INFO -   [IF]  k=5: 0.6171 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:24,717 - INFO -         IF (k3) = 0.6492  (violation_rate=0.3508)
+2026-12-05 20:15:24,717 - INFO -         IF (k5) = 0.6171  (violation_rate=0.3829)
+2026-12-05 20:15:24,717 - INFO -         IF (k10) = 0.5424  (violation_rate=0.4576)
+2026-12-05 20:15:24,717 - INFO -         IF (k15) = 0.4962  (violation_rate=0.5038)
+2026-12-05 20:15:24,717 - INFO -         IF (k20) = 0.4633  (violation_rate=0.5367)
+2026-12-05 20:15:24,717 - INFO -     - floodlight: SPD=0.3771 DI=0.0513 EOD=0.6034
+2026-12-05 20:15:24,717 - INFO -     - onos: SPD=0.7382 DI=5.0985 EOD=0.5338
+2026-12-05 20:15:24,717 - INFO -     - ryu: SPD=0.3611 DI=0.1450 EOD=0.3991
+2026-12-05 20:15:24,717 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:24,717 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:24,726 - INFO - Dataset A (seed=42) - DT Accuracy (baseline pembanding): 0.5143
+2026-12-05 20:15:24,727 - INFO - 
+--- Dataset B (Ground Truth: CL + iFlipper), hold-out tunggal seed=42 ---
+2026-12-05 20:15:25,093 - INFO - Dataset B (seed=42) - RF Accuracy:  0.8922
+2026-12-05 20:15:25,093 - INFO - Dataset B (seed=42) - RF Precision: 0.9017
+2026-12-05 20:15:25,093 - INFO - Dataset B (seed=42) - RF Recall:    0.8922
+2026-12-05 20:15:25,093 - INFO - Dataset B (seed=42) - RF F1-Score:  0.8910
+2026-12-05 20:15:25,093 - INFO - 
+--- Fairness Metrics (Dataset B, seed=42, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:25,119 - INFO -   [SPD] worst-case=0.6984 (kelas: onos) | mean=0.4656 | Fair: False [pelengkap]
+2026-12-05 20:15:25,119 - INFO -   [DI]  worst-case=28.9362 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:25,119 - INFO -   [EOD] worst-case=0.4143 (kelas: onos) | mean=0.2753 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:25,119 - INFO -   [IF]  k=5: 0.7425 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:25,119 - INFO -         IF (k3) = 0.7784  (violation_rate=0.2216)
+2026-12-05 20:15:25,119 - INFO -         IF (k5) = 0.7425  (violation_rate=0.2575)
+2026-12-05 20:15:25,119 - INFO -         IF (k10) = 0.6760  (violation_rate=0.324)
+2026-12-05 20:15:25,119 - INFO -         IF (k15) = 0.6036  (violation_rate=0.3964)
+2026-12-05 20:15:25,119 - INFO -         IF (k20) = 0.5668  (violation_rate=0.4332)
+2026-12-05 20:15:25,119 - INFO -     - floodlight: SPD=0.2324 DI=0.1547 EOD=0.3000
+2026-12-05 20:15:25,119 - INFO -     - onos: SPD=0.6984 DI=28.9362 EOD=0.4143
+2026-12-05 20:15:25,119 - INFO -     - ryu: SPD=0.4660 DI=0.3343 EOD=0.1115
+2026-12-05 20:15:25,119 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:25,119 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:25,132 - INFO - Dataset B (seed=42) - DT Accuracy (baseline pembanding): 0.8204
+2026-12-05 20:15:25,132 - INFO - 
+--- Fairness Improvement (RF predictions, hold-out tunggal seed=42) ---
+2026-12-05 20:15:25,132 - INFO - SPD |A| - |B|: +0.0398 [pelengkap]
+2026-12-05 20:15:25,132 - INFO - EOD |A| - |B|: +0.1891 [KRITERIA UTAMA]
+2026-12-05 20:15:25,132 - INFO - Fair metrics achieved (4 metrik/Tabel 3.6): 0/4 -> 0/4
+2026-12-05 20:15:25,132 - INFO - Primary fair (EOD+IF): 0/2 -> 0/2
+2026-12-05 20:15:25,133 - INFO - 
+Results saved to /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/04_fairness_results.json
+2026-12-05 20:15:25,133 - INFO - 
+============================================================
+2026-12-05 20:15:25,133 - INFO - AUDIT MULTI-SEED (10 seed) - stabilitas hasil fairness
+2026-12-05 20:15:25,133 - INFO - ============================================================
+2026-12-05 20:15:25,492 - INFO - Dataset A (seed=0) - RF Accuracy:  0.5714
+2026-12-05 20:15:25,492 - INFO - Dataset A (seed=0) - RF Precision: 0.5739
+2026-12-05 20:15:25,492 - INFO - Dataset A (seed=0) - RF Recall:    0.5714
+2026-12-05 20:15:25,492 - INFO - Dataset A (seed=0) - RF F1-Score:  0.5709
+2026-12-05 20:15:25,492 - INFO - 
+--- Fairness Metrics (Dataset A, seed=0, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:25,505 - INFO -   [SPD] worst-case=0.5451 (kelas: onos) | mean=0.3634 | Fair: False [pelengkap]
+2026-12-05 20:15:25,505 - INFO -   [DI]  worst-case=3.4681 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:25,505 - INFO -   [EOD] worst-case=0.5538 (kelas: floodlight) | mean=0.4060 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:25,505 - INFO -   [IF]  k=5: 0.5895 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:25,505 - INFO -         IF (k3) = 0.6381  (violation_rate=0.3619)
+2026-12-05 20:15:25,505 - INFO -         IF (k5) = 0.5895  (violation_rate=0.4105)
+2026-12-05 20:15:25,505 - INFO -         IF (k10) = 0.5010  (violation_rate=0.499)
+2026-12-05 20:15:25,505 - INFO -         IF (k15) = 0.4546  (violation_rate=0.5454)
+2026-12-05 20:15:25,505 - INFO -         IF (k20) = 0.4302  (violation_rate=0.5698)
+2026-12-05 20:15:25,505 - INFO -     - floodlight: SPD=0.2981 DI=0.1763 EOD=0.5538
+2026-12-05 20:15:25,505 - INFO -     - onos: SPD=0.5451 DI=3.4681 EOD=0.4686
+2026-12-05 20:15:25,505 - INFO -     - ryu: SPD=0.2470 DI=0.4080 EOD=0.1957
+2026-12-05 20:15:25,505 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:25,505 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:25,515 - INFO - Dataset A (seed=0) - DT Accuracy (baseline pembanding): 0.5476
+2026-12-05 20:15:25,803 - INFO - Dataset A (seed=1) - RF Accuracy:  0.5667
+2026-12-05 20:15:25,803 - INFO - Dataset A (seed=1) - RF Precision: 0.5727
+2026-12-05 20:15:25,803 - INFO - Dataset A (seed=1) - RF Recall:    0.5667
+2026-12-05 20:15:25,803 - INFO - Dataset A (seed=1) - RF F1-Score:  0.5671
+2026-12-05 20:15:25,803 - INFO - 
+--- Fairness Metrics (Dataset A, seed=1, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:25,839 - INFO -   [SPD] worst-case=0.7206 (kelas: onos) | mean=0.4804 | Fair: False [pelengkap]
+2026-12-05 20:15:25,839 - INFO -   [DI]  worst-case=5.2205 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:25,839 - INFO -   [EOD] worst-case=0.7104 (kelas: onos) | mean=0.5439 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:25,839 - INFO -   [IF]  k=5: 0.5495 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:25,839 - INFO -         IF (k3) = 0.5905  (violation_rate=0.4095)
+2026-12-05 20:15:25,839 - INFO -         IF (k5) = 0.5495  (violation_rate=0.4505)
+2026-12-05 20:15:25,839 - INFO -         IF (k10) = 0.5014  (violation_rate=0.4986)
+2026-12-05 20:15:25,839 - INFO -         IF (k15) = 0.4689  (violation_rate=0.5311)
+2026-12-05 20:15:25,839 - INFO -         IF (k20) = 0.4457  (violation_rate=0.5543)
+2026-12-05 20:15:25,839 - INFO -     - floodlight: SPD=0.3807 DI=0.0540 EOD=0.5667
+2026-12-05 20:15:25,839 - INFO -     - onos: SPD=0.7206 DI=5.2205 EOD=0.7104
+2026-12-05 20:15:25,839 - INFO -     - ryu: SPD=0.3399 DI=0.2037 EOD=0.3547
+2026-12-05 20:15:25,839 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:25,839 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:25,849 - INFO - Dataset A (seed=1) - DT Accuracy (baseline pembanding): 0.5571
+2026-12-05 20:15:26,208 - INFO - Dataset A (seed=2) - RF Accuracy:  0.6286
+2026-12-05 20:15:26,208 - INFO - Dataset A (seed=2) - RF Precision: 0.6258
+2026-12-05 20:15:26,208 - INFO - Dataset A (seed=2) - RF Recall:    0.6286
+2026-12-05 20:15:26,208 - INFO - Dataset A (seed=2) - RF F1-Score:  0.6271
+2026-12-05 20:15:26,208 - INFO - 
+--- Fairness Metrics (Dataset A, seed=2, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:26,242 - INFO -   [SPD] worst-case=0.6649 (kelas: onos) | mean=0.4433 | Fair: False [pelengkap]
+2026-12-05 20:15:26,242 - INFO -   [DI]  worst-case=4.6348 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:26,242 - INFO -   [EOD] worst-case=0.4909 (kelas: floodlight) | mean=0.3198 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:26,242 - INFO -   [IF]  k=5: 0.5705 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:26,242 - INFO -         IF (k3) = 0.6143  (violation_rate=0.3857)
+2026-12-05 20:15:26,242 - INFO -         IF (k5) = 0.5705  (violation_rate=0.4295)
+2026-12-05 20:15:26,243 - INFO -         IF (k10) = 0.5205  (violation_rate=0.4795)
+2026-12-05 20:15:26,243 - INFO -         IF (k15) = 0.4921  (violation_rate=0.5079)
+2026-12-05 20:15:26,243 - INFO -         IF (k20) = 0.4657  (violation_rate=0.5343)
+2026-12-05 20:15:26,243 - INFO -     - floodlight: SPD=0.2858 DI=0.1320 EOD=0.4909
+2026-12-05 20:15:26,243 - INFO -     - onos: SPD=0.6649 DI=4.6348 EOD=0.3688
+2026-12-05 20:15:26,243 - INFO -     - ryu: SPD=0.3791 DI=0.2228 EOD=0.0996
+2026-12-05 20:15:26,243 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:26,243 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:26,252 - INFO - Dataset A (seed=2) - DT Accuracy (baseline pembanding): 0.5476
+2026-12-05 20:15:26,612 - INFO - Dataset A (seed=3) - RF Accuracy:  0.5714
+2026-12-05 20:15:26,612 - INFO - Dataset A (seed=3) - RF Precision: 0.5701
+2026-12-05 20:15:26,612 - INFO - Dataset A (seed=3) - RF Recall:    0.5714
+2026-12-05 20:15:26,612 - INFO - Dataset A (seed=3) - RF F1-Score:  0.5693
+2026-12-05 20:15:26,612 - INFO - 
+--- Fairness Metrics (Dataset A, seed=3, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:26,647 - INFO -   [SPD] worst-case=0.6363 (kelas: onos) | mean=0.4242 | Fair: False [pelengkap]
+2026-12-05 20:15:26,647 - INFO -   [DI]  worst-case=3.9635 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:26,647 - INFO -   [EOD] worst-case=0.5763 (kelas: floodlight) | mean=0.3559 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:26,647 - INFO -   [IF]  k=5: 0.5800 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:26,647 - INFO -         IF (k3) = 0.6095  (violation_rate=0.3905)
+2026-12-05 20:15:26,647 - INFO -         IF (k5) = 0.5800  (violation_rate=0.42)
+2026-12-05 20:15:26,647 - INFO -         IF (k10) = 0.5143  (violation_rate=0.4857)
+2026-12-05 20:15:26,647 - INFO -         IF (k15) = 0.4683  (violation_rate=0.5317)
+2026-12-05 20:15:26,647 - INFO -         IF (k20) = 0.4357  (violation_rate=0.5643)
+2026-12-05 20:15:26,647 - INFO -     - floodlight: SPD=0.3501 DI=0.1084 EOD=0.5763
+2026-12-05 20:15:26,647 - INFO -     - onos: SPD=0.6363 DI=3.9635 EOD=0.4201
+2026-12-05 20:15:26,647 - INFO -     - ryu: SPD=0.2863 DI=0.2709 EOD=0.0714
+2026-12-05 20:15:26,647 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:26,647 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:26,658 - INFO - Dataset A (seed=3) - DT Accuracy (baseline pembanding): 0.4905
+2026-12-05 20:15:27,021 - INFO - Dataset A (seed=4) - RF Accuracy:  0.5952
+2026-12-05 20:15:27,021 - INFO - Dataset A (seed=4) - RF Precision: 0.5940
+2026-12-05 20:15:27,021 - INFO - Dataset A (seed=4) - RF Recall:    0.5952
+2026-12-05 20:15:27,021 - INFO - Dataset A (seed=4) - RF F1-Score:  0.5911
+2026-12-05 20:15:27,021 - INFO - 
+--- Fairness Metrics (Dataset A, seed=4, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:27,056 - INFO -   [SPD] worst-case=0.5905 (kelas: onos) | mean=0.3937 | Fair: False [pelengkap]
+2026-12-05 20:15:27,056 - INFO -   [DI]  worst-case=3.4681 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:27,056 - INFO -   [EOD] worst-case=0.4923 (kelas: floodlight) | mean=0.3578 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:27,056 - INFO -   [IF]  k=5: 0.5571 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:27,056 - INFO -         IF (k3) = 0.5810  (violation_rate=0.419)
+2026-12-05 20:15:27,056 - INFO -         IF (k5) = 0.5571  (violation_rate=0.4429)
+2026-12-05 20:15:27,056 - INFO -         IF (k10) = 0.5143  (violation_rate=0.4857)
+2026-12-05 20:15:27,056 - INFO -         IF (k15) = 0.4883  (violation_rate=0.5117)
+2026-12-05 20:15:27,056 - INFO -         IF (k20) = 0.4667  (violation_rate=0.5333)
+2026-12-05 20:15:27,056 - INFO -     - floodlight: SPD=0.3161 DI=0.0631 EOD=0.4923
+2026-12-05 20:15:27,056 - INFO -     - onos: SPD=0.5905 DI=3.4681 EOD=0.3143
+2026-12-05 20:15:27,056 - INFO -     - ryu: SPD=0.2744 DI=0.3518 EOD=0.2667
+2026-12-05 20:15:27,057 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:27,057 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:27,069 - INFO - Dataset A (seed=4) - DT Accuracy (baseline pembanding): 0.4857
+2026-12-05 20:15:27,405 - INFO - Dataset A (seed=5) - RF Accuracy:  0.6048
+2026-12-05 20:15:27,406 - INFO - Dataset A (seed=5) - RF Precision: 0.6030
+2026-12-05 20:15:27,406 - INFO - Dataset A (seed=5) - RF Recall:    0.6048
+2026-12-05 20:15:27,406 - INFO - Dataset A (seed=5) - RF F1-Score:  0.6037
+2026-12-05 20:15:27,406 - INFO - 
+--- Fairness Metrics (Dataset A, seed=5, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:27,433 - INFO -   [SPD] worst-case=0.6967 (kelas: onos) | mean=0.4644 | Fair: False [pelengkap]
+2026-12-05 20:15:27,433 - INFO -   [DI]  worst-case=4.7321 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:27,433 - INFO -   [EOD] worst-case=0.5556 (kelas: floodlight) | mean=0.4625 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:27,433 - INFO -   [IF]  k=5: 0.5752 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:27,433 - INFO -         IF (k3) = 0.6095  (violation_rate=0.3905)
+2026-12-05 20:15:27,433 - INFO -         IF (k5) = 0.5752  (violation_rate=0.4248)
+2026-12-05 20:15:27,433 - INFO -         IF (k10) = 0.5348  (violation_rate=0.4652)
+2026-12-05 20:15:27,433 - INFO -         IF (k15) = 0.4914  (violation_rate=0.5086)
+2026-12-05 20:15:27,433 - INFO -         IF (k20) = 0.4638  (violation_rate=0.5362)
+2026-12-05 20:15:27,433 - INFO -     - floodlight: SPD=0.3333 DI=0.0909 EOD=0.5556
+2026-12-05 20:15:27,433 - INFO -     - onos: SPD=0.6967 DI=4.7321 EOD=0.5428
+2026-12-05 20:15:27,433 - INFO -     - ryu: SPD=0.3633 DI=0.1866 EOD=0.2891
+2026-12-05 20:15:27,433 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:27,433 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:27,452 - INFO - Dataset A (seed=5) - DT Accuracy (baseline pembanding): 0.5333
+2026-12-05 20:15:27,862 - INFO - Dataset A (seed=6) - RF Accuracy:  0.6476
+2026-12-05 20:15:27,862 - INFO - Dataset A (seed=6) - RF Precision: 0.6470
+2026-12-05 20:15:27,862 - INFO - Dataset A (seed=6) - RF Recall:    0.6476
+2026-12-05 20:15:27,862 - INFO - Dataset A (seed=6) - RF F1-Score:  0.6452
+2026-12-05 20:15:27,862 - INFO - 
+--- Fairness Metrics (Dataset A, seed=6, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:27,897 - INFO -   [SPD] worst-case=0.6588 (kelas: onos) | mean=0.4392 | Fair: False [pelengkap]
+2026-12-05 20:15:27,897 - INFO -   [DI]  worst-case=4.1145 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:27,897 - INFO -   [EOD] worst-case=0.5373 (kelas: floodlight) | mean=0.3763 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:27,897 - INFO -   [IF]  k=5: 0.6076 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:27,897 - INFO -         IF (k3) = 0.6254  (violation_rate=0.3746)
+2026-12-05 20:15:27,897 - INFO -         IF (k5) = 0.6076  (violation_rate=0.3924)
+2026-12-05 20:15:27,897 - INFO -         IF (k10) = 0.5414  (violation_rate=0.4586)
+2026-12-05 20:15:27,897 - INFO -         IF (k15) = 0.5038  (violation_rate=0.4962)
+2026-12-05 20:15:27,897 - INFO -         IF (k20) = 0.4671  (violation_rate=0.5329)
+2026-12-05 20:15:27,897 - INFO -     - floodlight: SPD=0.3340 DI=0.0525 EOD=0.5373
+2026-12-05 20:15:27,897 - INFO -     - onos: SPD=0.6588 DI=4.1145 EOD=0.3173
+2026-12-05 20:15:27,897 - INFO -     - ryu: SPD=0.3248 DI=0.2549 EOD=0.2743
+2026-12-05 20:15:27,897 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:27,897 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:27,913 - INFO - Dataset A (seed=6) - DT Accuracy (baseline pembanding): 0.4714
+2026-12-05 20:15:28,322 - INFO - Dataset A (seed=7) - RF Accuracy:  0.5762
+2026-12-05 20:15:28,322 - INFO - Dataset A (seed=7) - RF Precision: 0.5813
+2026-12-05 20:15:28,322 - INFO - Dataset A (seed=7) - RF Recall:    0.5762
+2026-12-05 20:15:28,322 - INFO - Dataset A (seed=7) - RF F1-Score:  0.5743
+2026-12-05 20:15:28,322 - INFO - 
+--- Fairness Metrics (Dataset A, seed=7, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:28,343 - INFO -   [SPD] worst-case=0.6882 (kelas: onos) | mean=0.4588 | Fair: False [pelengkap]
+2026-12-05 20:15:28,343 - INFO -   [DI]  worst-case=4.8832 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:28,344 - INFO -   [EOD] worst-case=0.6497 (kelas: onos) | mean=0.4390 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:28,344 - INFO -   [IF]  k=5: 0.6238 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:28,344 - INFO -         IF (k3) = 0.6429  (violation_rate=0.3571)
+2026-12-05 20:15:28,344 - INFO -         IF (k5) = 0.6238  (violation_rate=0.3762)
+2026-12-05 20:15:28,344 - INFO -         IF (k10) = 0.5395  (violation_rate=0.4605)
+2026-12-05 20:15:28,344 - INFO -         IF (k15) = 0.4851  (violation_rate=0.5149)
+2026-12-05 20:15:28,344 - INFO -         IF (k20) = 0.4474  (violation_rate=0.5526)
+2026-12-05 20:15:28,344 - INFO -     - floodlight: SPD=0.3605 DI=0.0506 EOD=0.5507
+2026-12-05 20:15:28,344 - INFO -     - onos: SPD=0.6882 DI=4.8832 EOD=0.6497
+2026-12-05 20:15:28,344 - INFO -     - ryu: SPD=0.3277 DI=0.2604 EOD=0.1166
+2026-12-05 20:15:28,344 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:28,344 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:28,359 - INFO - Dataset A (seed=7) - DT Accuracy (baseline pembanding): 0.5095
+2026-12-05 20:15:28,761 - INFO - Dataset A (seed=8) - RF Accuracy:  0.6429
+2026-12-05 20:15:28,761 - INFO - Dataset A (seed=8) - RF Precision: 0.6384
+2026-12-05 20:15:28,761 - INFO - Dataset A (seed=8) - RF Recall:    0.6429
+2026-12-05 20:15:28,761 - INFO - Dataset A (seed=8) - RF F1-Score:  0.6384
+2026-12-05 20:15:28,761 - INFO - 
+--- Fairness Metrics (Dataset A, seed=8, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:28,795 - INFO -   [SPD] worst-case=0.7000 (kelas: onos) | mean=0.4667 | Fair: False [pelengkap]
+2026-12-05 20:15:28,796 - INFO -   [DI]  worst-case=4.5000 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:28,796 - INFO -   [EOD] worst-case=0.4921 (kelas: floodlight) | mean=0.4220 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:28,796 - INFO -   [IF]  k=5: 0.4819 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:28,796 - INFO -         IF (k3) = 0.5238  (violation_rate=0.4762)
+2026-12-05 20:15:28,796 - INFO -         IF (k5) = 0.4819  (violation_rate=0.5181)
+2026-12-05 20:15:28,796 - INFO -         IF (k10) = 0.4767  (violation_rate=0.5233)
+2026-12-05 20:15:28,796 - INFO -         IF (k15) = 0.4613  (violation_rate=0.5387)
+2026-12-05 20:15:28,796 - INFO -         IF (k20) = 0.4352  (violation_rate=0.5648)
+2026-12-05 20:15:28,796 - INFO -     - floodlight: SPD=0.3118 DI=0.0000 EOD=0.4921
+2026-12-05 20:15:28,796 - INFO -     - onos: SPD=0.7000 DI=4.5000 EOD=0.3909
+2026-12-05 20:15:28,796 - INFO -     - ryu: SPD=0.3882 DI=0.2048 EOD=0.3829
+2026-12-05 20:15:28,796 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:28,796 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:28,811 - INFO - Dataset A (seed=8) - DT Accuracy (baseline pembanding): 0.4905
+2026-12-05 20:15:29,225 - INFO - Dataset A (seed=9) - RF Accuracy:  0.5619
+2026-12-05 20:15:29,225 - INFO - Dataset A (seed=9) - RF Precision: 0.5676
+2026-12-05 20:15:29,225 - INFO - Dataset A (seed=9) - RF Recall:    0.5619
+2026-12-05 20:15:29,225 - INFO - Dataset A (seed=9) - RF F1-Score:  0.5605
+2026-12-05 20:15:29,225 - INFO - 
+--- Fairness Metrics (Dataset A, seed=9, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:29,245 - INFO -   [SPD] worst-case=0.6709 (kelas: onos) | mean=0.4473 | Fair: False [pelengkap]
+2026-12-05 20:15:29,245 - INFO -   [DI]  worst-case=4.4801 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:29,245 - INFO -   [EOD] worst-case=0.6212 (kelas: floodlight) | mean=0.4774 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:29,245 - INFO -   [IF]  k=5: 0.5648 | Fair: False [KRITERIA UTAMA] (n_pairs=1050)
+2026-12-05 20:15:29,245 - INFO -         IF (k3) = 0.5746  (violation_rate=0.4254)
+2026-12-05 20:15:29,245 - INFO -         IF (k5) = 0.5648  (violation_rate=0.4352)
+2026-12-05 20:15:29,245 - INFO -         IF (k10) = 0.5324  (violation_rate=0.4676)
+2026-12-05 20:15:29,245 - INFO -         IF (k15) = 0.4968  (violation_rate=0.5032)
+2026-12-05 20:15:29,245 - INFO -         IF (k20) = 0.4679  (violation_rate=0.5321)
+2026-12-05 20:15:29,245 - INFO -     - floodlight: SPD=0.3702 DI=0.1094 EOD=0.6212
+2026-12-05 20:15:29,245 - INFO -     - onos: SPD=0.6709 DI=4.4801 EOD=0.5331
+2026-12-05 20:15:29,245 - INFO -     - ryu: SPD=0.3007 DI=0.2322 EOD=0.2778
+2026-12-05 20:15:29,245 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:29,245 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:29,260 - INFO - Dataset A (seed=9) - DT Accuracy (baseline pembanding): 0.5381
+2026-12-05 20:15:29,261 - INFO - 
+=== Audit multi-seed (10 seed) - Dataset A ===
+2026-12-05 20:15:29,261 - INFO -   rf_accuracy             : 0.5967 ± 0.0327  (n_seed=10)
+2026-12-05 20:15:29,261 - INFO -   rf_f1                   : 0.5948 ± 0.0319  (n_seed=10)
+2026-12-05 20:15:29,261 - INFO -   spd                     : 0.6572 ± 0.0538  (n_seed=10)
+2026-12-05 20:15:29,261 - INFO -   di                      : 4.3465 ± 0.5839  (n_seed=10)
+2026-12-05 20:15:29,261 - INFO -   eod                     : 0.5680 ± 0.0735  (n_seed=10)
+2026-12-05 20:15:29,261 - INFO -   individual_fairness_k5  : 0.5700 ± 0.0383  (n_seed=10)
+2026-12-05 20:15:29,262 - INFO -   IF (k3)                : 0.6010 ± 0.0353
+2026-12-05 20:15:29,262 - INFO -   IF (k5)                : 0.5700 ± 0.0383
+2026-12-05 20:15:29,262 - INFO -   IF (k10)                : 0.5176 ± 0.0206
+2026-12-05 20:15:29,262 - INFO -   IF (k15)                : 0.4811 ± 0.0165
+2026-12-05 20:15:29,262 - INFO -   IF (k20)                : 0.4525 ± 0.0153
+2026-12-05 20:15:29,650 - INFO - Dataset B (seed=0) - RF Accuracy:  0.9341
+2026-12-05 20:15:29,651 - INFO - Dataset B (seed=0) - RF Precision: 0.9360
+2026-12-05 20:15:29,651 - INFO - Dataset B (seed=0) - RF Recall:    0.9341
+2026-12-05 20:15:29,651 - INFO - Dataset B (seed=0) - RF F1-Score:  0.9333
+2026-12-05 20:15:29,651 - INFO - 
+--- Fairness Metrics (Dataset B, seed=0, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:29,670 - INFO -   [SPD] worst-case=0.8000 (kelas: onos) | mean=0.5333 | Fair: False [pelengkap]
+2026-12-05 20:15:29,670 - INFO -   [DI]  worst-case=19.5608 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:29,670 - INFO -   [EOD] worst-case=0.2500 (kelas: onos) | mean=0.2191 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:29,670 - INFO -   [IF]  k=5: 0.7485 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:29,670 - INFO -         IF (k3) = 0.7884  (violation_rate=0.2116)
+2026-12-05 20:15:29,670 - INFO -         IF (k5) = 0.7485  (violation_rate=0.2515)
+2026-12-05 20:15:29,670 - INFO -         IF (k10) = 0.6473  (violation_rate=0.3527)
+2026-12-05 20:15:29,670 - INFO -         IF (k15) = 0.5637  (violation_rate=0.4363)
+2026-12-05 20:15:29,670 - INFO -         IF (k20) = 0.5147  (violation_rate=0.4853)
+2026-12-05 20:15:29,670 - INFO -     - floodlight: SPD=0.1778 DI=0.3554 EOD=0.1842
+2026-12-05 20:15:29,670 - INFO -     - onos: SPD=0.8000 DI=19.5608 EOD=0.2500
+2026-12-05 20:15:29,670 - INFO -     - ryu: SPD=0.6222 DI=0.0864 EOD=0.2230
+2026-12-05 20:15:29,670 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:29,670 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:29,684 - INFO - Dataset B (seed=0) - DT Accuracy (baseline pembanding): 0.8563
+2026-12-05 20:15:30,072 - INFO - Dataset B (seed=1) - RF Accuracy:  0.8982
+2026-12-05 20:15:30,072 - INFO - Dataset B (seed=1) - RF Precision: 0.8997
+2026-12-05 20:15:30,072 - INFO - Dataset B (seed=1) - RF Recall:    0.8982
+2026-12-05 20:15:30,072 - INFO - Dataset B (seed=1) - RF F1-Score:  0.8966
+2026-12-05 20:15:30,072 - INFO - 
+--- Fairness Metrics (Dataset B, seed=1, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:30,098 - INFO -   [SPD] worst-case=0.7127 (kelas: onos) | mean=0.4751 | Fair: False [pelengkap]
+2026-12-05 20:15:30,098 - INFO -   [DI]  worst-case=17.8204 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:30,098 - INFO -   [EOD] worst-case=0.2564 (kelas: onos) | mean=0.1071 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:30,098 - INFO -   [IF]  k=5: 0.7281 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:30,099 - INFO -         IF (k3) = 0.7525  (violation_rate=0.2475)
+2026-12-05 20:15:30,099 - INFO -         IF (k5) = 0.7281  (violation_rate=0.2719)
+2026-12-05 20:15:30,099 - INFO -         IF (k10) = 0.6635  (violation_rate=0.3365)
+2026-12-05 20:15:30,099 - INFO -         IF (k15) = 0.6076  (violation_rate=0.3924)
+2026-12-05 20:15:30,099 - INFO -         IF (k20) = 0.5641  (violation_rate=0.4359)
+2026-12-05 20:15:30,099 - INFO -     - floodlight: SPD=0.1487 DI=0.4515 EOD=0.0250
+2026-12-05 20:15:30,099 - INFO -     - onos: SPD=0.7127 DI=17.8204 EOD=0.2564
+2026-12-05 20:15:30,099 - INFO -     - ryu: SPD=0.5640 DI=0.1784 EOD=0.0400
+2026-12-05 20:15:30,099 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:30,099 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:30,114 - INFO - Dataset B (seed=1) - DT Accuracy (baseline pembanding): 0.8323
+2026-12-05 20:15:30,529 - INFO - Dataset B (seed=2) - RF Accuracy:  0.8563
+2026-12-05 20:15:30,529 - INFO - Dataset B (seed=2) - RF Precision: 0.8684
+2026-12-05 20:15:30,529 - INFO - Dataset B (seed=2) - RF Recall:    0.8563
+2026-12-05 20:15:30,529 - INFO - Dataset B (seed=2) - RF F1-Score:  0.8526
+2026-12-05 20:15:30,529 - INFO - 
+--- Fairness Metrics (Dataset B, seed=2, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:30,558 - INFO -   [SPD] worst-case=0.7513 (kelas: onos) | mean=0.5009 | Fair: False [pelengkap]
+2026-12-05 20:15:30,558 - INFO -   [DI]  worst-case=47.5814 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:30,558 - INFO -   [EOD] worst-case=0.8021 (kelas: onos) | mean=0.3697 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:30,558 - INFO -   [IF]  k=5: 0.7389 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:30,559 - INFO -         IF (k3) = 0.7884  (violation_rate=0.2116)
+2026-12-05 20:15:30,559 - INFO -         IF (k5) = 0.7389  (violation_rate=0.2611)
+2026-12-05 20:15:30,559 - INFO -         IF (k10) = 0.6539  (violation_rate=0.3461)
+2026-12-05 20:15:30,559 - INFO -         IF (k15) = 0.5852  (violation_rate=0.4148)
+2026-12-05 20:15:30,559 - INFO -         IF (k20) = 0.5428  (violation_rate=0.4572)
+2026-12-05 20:15:30,559 - INFO -     - floodlight: SPD=0.1722 DI=0.2884 EOD=0.1905
+2026-12-05 20:15:30,559 - INFO -     - onos: SPD=0.7513 DI=47.5814 EOD=0.8021
+2026-12-05 20:15:30,559 - INFO -     - ryu: SPD=0.5791 DI=0.2194 EOD=0.1165
+2026-12-05 20:15:30,559 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:30,559 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:30,574 - INFO - Dataset B (seed=2) - DT Accuracy (baseline pembanding): 0.8024
+2026-12-05 20:15:30,968 - INFO - Dataset B (seed=3) - RF Accuracy:  0.8683
+2026-12-05 20:15:30,968 - INFO - Dataset B (seed=3) - RF Precision: 0.8667
+2026-12-05 20:15:30,969 - INFO - Dataset B (seed=3) - RF Recall:    0.8683
+2026-12-05 20:15:30,969 - INFO - Dataset B (seed=3) - RF F1-Score:  0.8671
+2026-12-05 20:15:30,969 - INFO - 
+--- Fairness Metrics (Dataset B, seed=3, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:30,993 - INFO -   [SPD] worst-case=0.7528 (kelas: onos) | mean=0.5018 | Fair: False [pelengkap]
+2026-12-05 20:15:30,993 - INFO -   [DI]  worst-case=16.9333 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:30,993 - INFO -   [EOD] worst-case=0.5917 (kelas: onos) | mean=0.3471 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:30,993 - INFO -   [IF]  k=5: 0.7401 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:30,993 - INFO -         IF (k3) = 0.8044  (violation_rate=0.1956)
+2026-12-05 20:15:30,993 - INFO -         IF (k5) = 0.7401  (violation_rate=0.2599)
+2026-12-05 20:15:30,993 - INFO -         IF (k10) = 0.6371  (violation_rate=0.3629)
+2026-12-05 20:15:30,993 - INFO -         IF (k15) = 0.5764  (violation_rate=0.4236)
+2026-12-05 20:15:30,993 - INFO -         IF (k20) = 0.5287  (violation_rate=0.4713)
+2026-12-05 20:15:30,993 - INFO -     - floodlight: SPD=0.1862 DI=0.2117 EOD=0.2576
+2026-12-05 20:15:30,993 - INFO -     - onos: SPD=0.7528 DI=16.9333 EOD=0.5917
+2026-12-05 20:15:30,993 - INFO -     - ryu: SPD=0.5665 DI=0.2093 EOD=0.1919
+2026-12-05 20:15:30,993 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:30,993 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:31,009 - INFO - Dataset B (seed=3) - DT Accuracy (baseline pembanding): 0.8383
+2026-12-05 20:15:31,429 - INFO - Dataset B (seed=4) - RF Accuracy:  0.8982
+2026-12-05 20:15:31,429 - INFO - Dataset B (seed=4) - RF Precision: 0.9032
+2026-12-05 20:15:31,429 - INFO - Dataset B (seed=4) - RF Recall:    0.8982
+2026-12-05 20:15:31,429 - INFO - Dataset B (seed=4) - RF F1-Score:  0.8959
+2026-12-05 20:15:31,429 - INFO - 
+--- Fairness Metrics (Dataset B, seed=4, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:31,453 - INFO -   [SPD] worst-case=0.8261 (kelas: onos) | mean=0.5507 | Fair: False [pelengkap]
+2026-12-05 20:15:31,453 - INFO -   [DI]  worst-case=34.0426 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:31,453 - INFO -   [EOD] worst-case=0.8235 (kelas: floodlight) | mean=0.4759 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:31,453 - INFO -   [IF]  k=5: 0.7102 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:31,453 - INFO -         IF (k3) = 0.7525  (violation_rate=0.2475)
+2026-12-05 20:15:31,453 - INFO -         IF (k5) = 0.7102  (violation_rate=0.2898)
+2026-12-05 20:15:31,453 - INFO -         IF (k10) = 0.6162  (violation_rate=0.3838)
+2026-12-05 20:15:31,453 - INFO -         IF (k15) = 0.5613  (violation_rate=0.4387)
+2026-12-05 20:15:31,453 - INFO -         IF (k20) = 0.5344  (violation_rate=0.4656)
+2026-12-05 20:15:31,453 - INFO -     - floodlight: SPD=0.2121 DI=0.0912 EOD=0.8235
+2026-12-05 20:15:31,454 - INFO -     - onos: SPD=0.8261 DI=34.0426 EOD=0.5917
+2026-12-05 20:15:31,454 - INFO -     - ryu: SPD=0.6140 DI=0.1721 EOD=0.0125
+2026-12-05 20:15:31,454 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:31,454 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:31,470 - INFO - Dataset B (seed=4) - DT Accuracy (baseline pembanding): 0.8563
+2026-12-05 20:15:31,864 - INFO - Dataset B (seed=5) - RF Accuracy:  0.8922
+2026-12-05 20:15:31,864 - INFO - Dataset B (seed=5) - RF Precision: 0.8948
+2026-12-05 20:15:31,864 - INFO - Dataset B (seed=5) - RF Recall:    0.8922
+2026-12-05 20:15:31,864 - INFO - Dataset B (seed=5) - RF F1-Score:  0.8920
+2026-12-05 20:15:31,865 - INFO - 
+--- Fairness Metrics (Dataset B, seed=5, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:31,881 - INFO -   [SPD] worst-case=0.7002 (kelas: onos) | mean=0.4668 | Fair: False [pelengkap]
+2026-12-05 20:15:31,882 - INFO -   [DI]  worst-case=12.7029 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:31,882 - INFO -   [EOD] worst-case=0.4603 (kelas: onos) | mean=0.2350 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:31,882 - INFO -   [IF]  k=5: 0.6982 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:31,882 - INFO -         IF (k3) = 0.7605  (violation_rate=0.2395)
+2026-12-05 20:15:31,882 - INFO -         IF (k5) = 0.6982  (violation_rate=0.3018)
+2026-12-05 20:15:31,882 - INFO -         IF (k10) = 0.6180  (violation_rate=0.382)
+2026-12-05 20:15:31,882 - INFO -         IF (k15) = 0.5756  (violation_rate=0.4244)
+2026-12-05 20:15:31,882 - INFO -         IF (k20) = 0.5272  (violation_rate=0.4728)
+2026-12-05 20:15:31,882 - INFO -     - floodlight: SPD=0.1193 DI=0.5014 EOD=0.1071
+2026-12-05 20:15:31,882 - INFO -     - onos: SPD=0.7002 DI=12.7029 EOD=0.4603
+2026-12-05 20:15:31,882 - INFO -     - ryu: SPD=0.5809 DI=0.1712 EOD=0.1375
+2026-12-05 20:15:31,882 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:31,882 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:31,897 - INFO - Dataset B (seed=5) - DT Accuracy (baseline pembanding): 0.8263
+2026-12-05 20:15:32,258 - INFO - Dataset B (seed=6) - RF Accuracy:  0.8743
+2026-12-05 20:15:32,258 - INFO - Dataset B (seed=6) - RF Precision: 0.8755
+2026-12-05 20:15:32,258 - INFO - Dataset B (seed=6) - RF Recall:    0.8743
+2026-12-05 20:15:32,258 - INFO - Dataset B (seed=6) - RF F1-Score:  0.8736
+2026-12-05 20:15:32,258 - INFO - 
+--- Fairness Metrics (Dataset B, seed=6, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:32,278 - INFO -   [SPD] worst-case=0.7608 (kelas: onos) | mean=0.5072 | Fair: False [pelengkap]
+2026-12-05 20:15:32,278 - INFO -   [DI]  worst-case=18.6510 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:32,278 - INFO -   [EOD] worst-case=0.7302 (kelas: onos) | mean=0.3492 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:32,278 - INFO -   [IF]  k=5: 0.7090 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:32,278 - INFO -         IF (k3) = 0.7465  (violation_rate=0.2535)
+2026-12-05 20:15:32,278 - INFO -         IF (k5) = 0.7090  (violation_rate=0.291)
+2026-12-05 20:15:32,278 - INFO -         IF (k10) = 0.6359  (violation_rate=0.3641)
+2026-12-05 20:15:32,278 - INFO -         IF (k15) = 0.5856  (violation_rate=0.4144)
+2026-12-05 20:15:32,278 - INFO -         IF (k20) = 0.5437  (violation_rate=0.4563)
+2026-12-05 20:15:32,278 - INFO -     - floodlight: SPD=0.1653 DI=0.2624 EOD=0.2258
+2026-12-05 20:15:32,279 - INFO -     - onos: SPD=0.7608 DI=18.6510 EOD=0.7302
+2026-12-05 20:15:32,279 - INFO -     - ryu: SPD=0.5955 DI=0.1873 EOD=0.0917
+2026-12-05 20:15:32,279 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:32,279 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:32,290 - INFO - Dataset B (seed=6) - DT Accuracy (baseline pembanding): 0.8024
+2026-12-05 20:15:32,679 - INFO - Dataset B (seed=7) - RF Accuracy:  0.9042
+2026-12-05 20:15:32,679 - INFO - Dataset B (seed=7) - RF Precision: 0.9110
+2026-12-05 20:15:32,679 - INFO - Dataset B (seed=7) - RF Recall:    0.9042
+2026-12-05 20:15:32,679 - INFO - Dataset B (seed=7) - RF F1-Score:  0.9021
+2026-12-05 20:15:32,679 - INFO - 
+--- Fairness Metrics (Dataset B, seed=7, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:32,708 - INFO -   [SPD] worst-case=0.7642 (kelas: onos) | mean=0.5095 | Fair: False [pelengkap]
+2026-12-05 20:15:32,708 - INFO -   [DI]  worst-case=18.5769 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:32,708 - INFO -   [EOD] worst-case=0.4792 (kelas: floodlight) | mean=0.2735 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:32,708 - INFO -   [IF]  k=5: 0.7437 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:32,708 - INFO -         IF (k3) = 0.7924  (violation_rate=0.2076)
+2026-12-05 20:15:32,708 - INFO -         IF (k5) = 0.7437  (violation_rate=0.2563)
+2026-12-05 20:15:32,708 - INFO -         IF (k10) = 0.6581  (violation_rate=0.3419)
+2026-12-05 20:15:32,708 - INFO -         IF (k15) = 0.5988  (violation_rate=0.4012)
+2026-12-05 20:15:32,708 - INFO -         IF (k20) = 0.5668  (violation_rate=0.4332)
+2026-12-05 20:15:32,708 - INFO -     - floodlight: SPD=0.1876 DI=0.1701 EOD=0.4792
+2026-12-05 20:15:32,708 - INFO -     - onos: SPD=0.7642 DI=18.5769 EOD=0.2000
+2026-12-05 20:15:32,708 - INFO -     - ryu: SPD=0.5766 DI=0.2106 EOD=0.1414
+2026-12-05 20:15:32,708 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:32,708 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:32,722 - INFO - Dataset B (seed=7) - DT Accuracy (baseline pembanding): 0.8204
+2026-12-05 20:15:33,118 - INFO - Dataset B (seed=8) - RF Accuracy:  0.9162
+2026-12-05 20:15:33,118 - INFO - Dataset B (seed=8) - RF Precision: 0.9166
+2026-12-05 20:15:33,118 - INFO - Dataset B (seed=8) - RF Recall:    0.9162
+2026-12-05 20:15:33,118 - INFO - Dataset B (seed=8) - RF F1-Score:  0.9152
+2026-12-05 20:15:33,118 - INFO - 
+--- Fairness Metrics (Dataset B, seed=8, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:33,138 - INFO -   [SPD] worst-case=0.8095 (kelas: onos) | mean=0.5397 | Fair: False [pelengkap]
+2026-12-05 20:15:33,138 - INFO -   [DI]  worst-case=47.5481 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:33,138 - INFO -   [EOD] worst-case=0.7318 (kelas: onos) | mean=0.4202 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:33,138 - INFO -   [IF]  k=5: 0.7569 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:33,138 - INFO -         IF (k3) = 0.8064  (violation_rate=0.1936)
+2026-12-05 20:15:33,138 - INFO -         IF (k5) = 0.7569  (violation_rate=0.2431)
+2026-12-05 20:15:33,138 - INFO -         IF (k10) = 0.6539  (violation_rate=0.3461)
+2026-12-05 20:15:33,138 - INFO -         IF (k15) = 0.5944  (violation_rate=0.4056)
+2026-12-05 20:15:33,138 - INFO -         IF (k20) = 0.5578  (violation_rate=0.4422)
+2026-12-05 20:15:33,138 - INFO -     - floodlight: SPD=0.1945 DI=0.2288 EOD=0.3750
+2026-12-05 20:15:33,138 - INFO -     - onos: SPD=0.8095 DI=47.5481 EOD=0.7318
+2026-12-05 20:15:33,138 - INFO -     - ryu: SPD=0.6151 DI=0.1580 EOD=0.1538
+2026-12-05 20:15:33,138 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:33,138 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:33,150 - INFO - Dataset B (seed=8) - DT Accuracy (baseline pembanding): 0.8503
+2026-12-05 20:15:33,561 - INFO - Dataset B (seed=9) - RF Accuracy:  0.8743
+2026-12-05 20:15:33,561 - INFO - Dataset B (seed=9) - RF Precision: 0.8791
+2026-12-05 20:15:33,561 - INFO - Dataset B (seed=9) - RF Recall:    0.8743
+2026-12-05 20:15:33,561 - INFO - Dataset B (seed=9) - RF F1-Score:  0.8726
+2026-12-05 20:15:33,561 - INFO - 
+--- Fairness Metrics (Dataset B, seed=9, berbasis prediksi RF, one-vs-rest) ---
+2026-12-05 20:15:33,590 - INFO -   [SPD] worst-case=0.7326 (kelas: onos) | mean=0.4884 | Fair: False [pelengkap]
+2026-12-05 20:15:33,590 - INFO -   [DI]  worst-case=22.9787 (eps=0) (kelas: onos) | Fair: False [pelengkap]
+2026-12-05 20:15:33,590 - INFO -   [EOD] worst-case=0.4870 (kelas: ryu) | mean=0.3886 | Fair: False [KRITERIA UTAMA, tidak bergantung k]
+2026-12-05 20:15:33,590 - INFO -   [IF]  k=5: 0.7557 | Fair: False [KRITERIA UTAMA] (n_pairs=835)
+2026-12-05 20:15:33,590 - INFO -         IF (k3) = 0.7745  (violation_rate=0.2255)
+2026-12-05 20:15:33,590 - INFO -         IF (k5) = 0.7557  (violation_rate=0.2443)
+2026-12-05 20:15:33,590 - INFO -         IF (k10) = 0.6796  (violation_rate=0.3204)
+2026-12-05 20:15:33,590 - INFO -         IF (k15) = 0.6072  (violation_rate=0.3928)
+2026-12-05 20:15:33,590 - INFO -         IF (k20) = 0.5587  (violation_rate=0.4413)
+2026-12-05 20:15:33,590 - INFO -     - floodlight: SPD=0.0927 DI=0.6163 EOD=0.2000
+2026-12-05 20:15:33,590 - INFO -     - onos: SPD=0.7326 DI=22.9787 EOD=0.4787
+2026-12-05 20:15:33,590 - INFO -     - ryu: SPD=0.6399 DI=0.1174 EOD=0.4870
+2026-12-05 20:15:33,590 - INFO -   Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+2026-12-05 20:15:33,590 - INFO -   Primary fair (EOD+IF): 0/2 -> False
+2026-12-05 20:15:33,605 - INFO - Dataset B (seed=9) - DT Accuracy (baseline pembanding): 0.8743
+2026-12-05 20:15:33,606 - INFO - 
+=== Audit multi-seed (10 seed) - Dataset B ===
+2026-12-05 20:15:33,606 - INFO -   rf_accuracy             : 0.8916 ± 0.0237  (n_seed=10)
+2026-12-05 20:15:33,606 - INFO -   rf_f1                   : 0.8901 ± 0.0241  (n_seed=10)
+2026-12-05 20:15:33,606 - INFO -   spd                     : 0.7610 ± 0.0410  (n_seed=10)
+2026-12-05 20:15:33,606 - INFO -   di                      : 25.6396 ± 12.8196  (n_seed=10)
+2026-12-05 20:15:33,606 - INFO -   eod                     : 0.5612 ± 0.2102  (n_seed=10)
+2026-12-05 20:15:33,606 - INFO -   individual_fairness_k5  : 0.7329 ± 0.0207  (n_seed=10)
+2026-12-05 20:15:33,606 - INFO -   IF (k3)                : 0.7766 ± 0.0224
+2026-12-05 20:15:33,606 - INFO -   IF (k5)                : 0.7329 ± 0.0207
+2026-12-05 20:15:33,606 - INFO -   IF (k10)                : 0.6463 ± 0.0199
+2026-12-05 20:15:33,606 - INFO -   IF (k15)                : 0.5856 ± 0.0165
+2026-12-05 20:15:33,606 - INFO -   IF (k20)                : 0.5439 ± 0.0176
+2026-12-05 20:15:33,606 - INFO - 
+--- Perbandingan multi-seed A vs B (mean ± SD atas 10 seed) ---
+2026-12-05 20:15:33,606 - INFO -   rf_accuracy             : A=0.5967±0.0327  B=0.8916±0.0237
+2026-12-05 20:15:33,606 - INFO -   rf_f1                   : A=0.5948±0.0319  B=0.8901±0.0241
+2026-12-05 20:15:33,606 - INFO -   spd                     : A=0.6572±0.0538  B=0.7610±0.0410
+2026-12-05 20:15:33,606 - INFO -   di                      : A=4.3465±0.5839  B=25.6396±12.8196
+2026-12-05 20:15:33,606 - INFO -   eod                     : A=0.5680±0.0735  B=0.5612±0.2102
+2026-12-05 20:15:33,606 - INFO -   individual_fairness_k5  : A=0.5700±0.0383  B=0.7329±0.0207
+2026-12-05 20:15:33,606 - INFO -   IF (k3)                : A=0.6010  B=0.7766
+2026-12-05 20:15:33,606 - INFO -   IF (k5)                : A=0.5700  B=0.7329
+2026-12-05 20:15:33,606 - INFO -   IF (k10)                : A=0.5176  B=0.6463
+2026-12-05 20:15:33,606 - INFO -   IF (k15)                : A=0.4811  B=0.5856
+2026-12-05 20:15:33,606 - INFO -   IF (k20)                : A=0.4525  B=0.5439
+2026-12-05 20:15:33,611 - INFO - 
+Multi-seed results saved to /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/04_fairness_multiseed_results.json
+============================================================
+THESIS EVALUATION SUMMARY REPORT
+============================================================
+
+--- Dataset A (hold-out tunggal, seed=42) ---
+  Samples: 1050 (train=840, test=210)
+  Features: 8
+  [Random Forest] Accuracy: 0.5857 | Precision: 0.5908 | Recall: 0.5857 | F1: 0.5836
+  [Decision Tree - baseline tambahan] Accuracy: 0.5143 | Precision: 0.5174 | Recall: 0.5143 | F1: 0.5145
+  [Pelengkap] SPD: 0.7382 worst-class=onos (fair=False) | DI: 5.0985 worst-class=onos (fair=False, eps=0)
+  [Kriteria utama] EOD: 0.6034 worst-class=floodlight (fair=False) | IF (k=5): 0.6171 (fair=False)
+  [Sensitivitas IF terhadap k] k=3:0.6492, k=5:0.6171, k=10:0.5424, k=15:0.4962, k=20:0.4633
+  Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+  Primary fair (EOD+IF): 0/2 -> False
+  Rincian per kelas (one-vs-rest):
+    - floodlight: SPD=0.3771 DI=0.0513 EOD=0.6034
+    - onos: SPD=0.7382 DI=5.0985 EOD=0.5338
+    - ryu: SPD=0.3611 DI=0.1450 EOD=0.3991
+
+--- Dataset B (hold-out tunggal, seed=42) ---
+  Samples: 833 (train=666, test=167)
+  Features: 8
+  [Random Forest] Accuracy: 0.8922 | Precision: 0.9017 | Recall: 0.8922 | F1: 0.8910
+  [Decision Tree - baseline tambahan] Accuracy: 0.8204 | Precision: 0.8214 | Recall: 0.8204 | F1: 0.8180
+  [Pelengkap] SPD: 0.6984 worst-class=onos (fair=False) | DI: 28.9362 worst-class=onos (fair=False, eps=0)
+  [Kriteria utama] EOD: 0.4143 worst-class=onos (fair=False) | IF (k=5): 0.7425 (fair=False)
+  [Sensitivitas IF terhadap k] k=3:0.7784, k=5:0.7425, k=10:0.6760, k=15:0.6036, k=20:0.5668
+  Fairness metrics achieved (4 metrik/Tabel 3.6): 0/4
+  Primary fair (EOD+IF): 0/2 -> False
+  Rincian per kelas (one-vs-rest):
+    - floodlight: SPD=0.2324 DI=0.1547 EOD=0.3000
+    - onos: SPD=0.6984 DI=28.9362 EOD=0.4143
+    - ryu: SPD=0.4660 DI=0.3343 EOD=0.1115
+
+============================================================
+AUDIT MULTI-SEED (10 seed train/test split) - stabilitas hasil
+============================================================
+
+--- Dataset A (mean ± SD atas 10 seed) ---
+  rf_accuracy             : 0.5967 ± 0.0327
+  rf_f1                   : 0.5948 ± 0.0319
+  spd                     : 0.6572 ± 0.0538
+  di                      : 4.3465 ± 0.5839
+  eod                     : 0.5680 ± 0.0735
+  individual_fairness_k5  : 0.5700 ± 0.0383
+  IF (k3): 0.6010 ± 0.0353
+  IF (k5): 0.5700 ± 0.0383
+  IF (k10): 0.5176 ± 0.0206
+  IF (k15): 0.4811 ± 0.0165
+  IF (k20): 0.4525 ± 0.0153
+
+--- Dataset B (mean ± SD atas 10 seed) ---
+  rf_accuracy             : 0.8916 ± 0.0237
+  rf_f1                   : 0.8901 ± 0.0241
+  spd                     : 0.7610 ± 0.0410
+  di                      : 25.6396 ± 12.8196
+  eod                     : 0.5612 ± 0.2102
+  individual_fairness_k5  : 0.7329 ± 0.0207
+  IF (k3): 0.7766 ± 0.0224
+  IF (k5): 0.7329 ± 0.0207
+  IF (k10): 0.6463 ± 0.0199
+  IF (k15): 0.5856 ± 0.0165
+  IF (k20): 0.5439 ± 0.0176
+2026-12-05 20:15:33,612 - INFO - Report saved to /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/04_fairness_report.txt
+2026-12-05 20:15:33,612 - INFO - Evaluation complete
+[20:15:33] <<< Selesai: 04_fairness_metrics.py (Durasi: 10s)
+
+[20:15:33] >>> Menjalankan: 04_1_confusion_f1_per_class.py
+Kelas: ['floodlight', 'onos', 'ryu']
+
+[Random Forest | Dataset A]
+                 pred_floodlight  pred_onos  pred_ryu
+true_floodlight              145        102        83
+true_onos                     59        154       111
+true_ryu                     102        147       147
+     class  support  precision_pooled  recall_pooled  f1_pooled  f1_fold_mean  f1_fold_sd
+floodlight      330            0.4739         0.4394     0.4560        0.4445      0.1562
+      onos      324            0.3821         0.4753     0.4237        0.4062      0.1761
+       ryu      396            0.4311         0.3712     0.3989        0.3707      0.1779
+
+Recall per topologi (Random Forest | Dataset A):
+topology  n_samples  overall_recall  recall_floodlight  support_floodlight  recall_onos  support_onos  recall_ryu  support_ryu
+  linear        330          0.3061             0.5435                 138       0.1358            81      0.1351          111
+    mesh         54          0.7778                NaN                   0       0.9111            45      0.1111            9
+    ring        192          0.5625             0.0000                  12       0.7273           132      0.2500           48
+    star        330          0.5242             0.4729                 129       0.0000             9      0.5833          192
+    tree        144          0.1528             0.1765                  51       0.1053            57      0.1944           36
+
+[Random Forest | Dataset B]
+                 pred_floodlight  pred_onos  pred_ryu
+true_floodlight              145         10        43
+true_onos                     12        172        25
+true_ryu                      27         29       370
+     class  support  precision_pooled  recall_pooled  f1_pooled  f1_fold_mean  f1_fold_sd
+floodlight      198            0.7880         0.7323     0.7592        0.7543      0.1332
+      onos      209            0.8152         0.8230     0.8190        0.8185      0.1138
+       ryu      426            0.8447         0.8685     0.8565        0.8560      0.0373
+
+Recall per topologi (Random Forest | Dataset B):
+topology  n_samples  overall_recall  recall_floodlight  support_floodlight  recall_onos  support_onos  recall_ryu  support_ryu
+  linear        239          0.7406             0.7879                  99       0.1818            22      0.8051          118
+    mesh         54          0.8519             0.8000                  10       0.9487            39      0.2000            5
+    ring        176          0.8182             0.3750                   8       0.9028           144      0.4583           24
+    star        281          0.9075             0.8000                  55       0.3333             3      0.9417          223
+    tree         83          0.7831             0.4615                  26       0.0000             1      0.9464           56
+
+[Decision Tree | Dataset A]
+                 pred_floodlight  pred_onos  pred_ryu
+true_floodlight              137         96        97
+true_onos                     95        147        82
+true_ryu                     116        112       168
+     class  support  precision_pooled  recall_pooled  f1_pooled  f1_fold_mean  f1_fold_sd
+floodlight      330            0.3937         0.4152     0.4041        0.3917      0.1383
+      onos      324            0.4141         0.4537     0.4330        0.4381      0.1096
+       ryu      396            0.4841         0.4242     0.4522        0.4348      0.1151
+
+Recall per topologi (Decision Tree | Dataset A):
+topology  n_samples  overall_recall  recall_floodlight  support_floodlight  recall_onos  support_onos  recall_ryu  support_ryu
+  linear        330          0.3515             0.4420                 138       0.3333            81      0.2523          111
+    mesh         54          0.6481                NaN                   0       0.7333            45      0.2222            9
+    ring        192          0.5000             0.0000                  12       0.6061           132      0.3333           48
+    star        330          0.5515             0.5271                 129       0.2222             9      0.5833          192
+    tree        144          0.1597             0.1569                  51       0.0877            57      0.2778           36
+
+[Decision Tree | Dataset B]
+                 pred_floodlight  pred_onos  pred_ryu
+true_floodlight              146         15        37
+true_onos                     17        160        32
+true_ryu                      75         36       315
+     class  support  precision_pooled  recall_pooled  f1_pooled  f1_fold_mean  f1_fold_sd
+floodlight      198            0.6134         0.7374     0.6697        0.6804      0.1374
+      onos      209            0.7583         0.7656     0.7619        0.7579      0.1052
+       ryu      426            0.8203         0.7394     0.7778        0.7716      0.0761
+
+Recall per topologi (Decision Tree | Dataset B):
+topology  n_samples  overall_recall  recall_floodlight  support_floodlight  recall_onos  support_onos  recall_ryu  support_ryu
+  linear        239          0.6276             0.7778                  99       0.2273            22      0.5763          118
+    mesh         54          0.8889             0.8000                  10       0.9744            39      0.4000            5
+    ring        176          0.7614             0.5000                   8       0.8125           144      0.5417           24
+    star        281          0.8256             0.7455                  55       0.0000             3      0.8565          223
+    tree         83          0.6867             0.6154                  26       0.0000             1      0.7321           56
+
+[SVM | Dataset A]
+                 pred_floodlight  pred_onos  pred_ryu
+true_floodlight              131         95       104
+true_onos                     65        188        71
+true_ryu                      94        154       148
+     class  support  precision_pooled  recall_pooled  f1_pooled  f1_fold_mean  f1_fold_sd
+floodlight      330            0.4517         0.3970     0.4226        0.4027      0.1448
+      onos      324            0.4302         0.5802     0.4941        0.4776      0.1692
+       ryu      396            0.4582         0.3737     0.4117        0.3576      0.2116
+
+Recall per topologi (SVM | Dataset A):
+topology  n_samples  overall_recall  recall_floodlight  support_floodlight  recall_onos  support_onos  recall_ryu  support_ryu
+  linear        330          0.2939             0.4710                 138       0.2593            81      0.0991          111
+    mesh         54          0.6852                NaN                   0       0.8000            45      0.1111            9
+    ring        192          0.6354             0.1667                  12       0.8864           132      0.0625           48
+    star        330          0.5606             0.4574                 129       0.2222             9      0.6458          192
+    tree        144          0.1806             0.0980                  51       0.2105            57      0.2500           36
+
+[SVM | Dataset B]
+                 pred_floodlight  pred_onos  pred_ryu
+true_floodlight              128         11        59
+true_onos                     17        176        16
+true_ryu                      34         20       372
+     class  support  precision_pooled  recall_pooled  f1_pooled  f1_fold_mean  f1_fold_sd
+floodlight      198            0.7151         0.6465     0.6790        0.6729      0.1649
+      onos      209            0.8502         0.8421     0.8462        0.8492      0.0840
+       ryu      426            0.8322         0.8732     0.8522        0.8514      0.0597
+
+Recall per topologi (SVM | Dataset B):
+topology  n_samples  overall_recall  recall_floodlight  support_floodlight  recall_onos  support_onos  recall_ryu  support_ryu
+  linear        239          0.7490             0.6970                  99       0.7273            22      0.7966          118
+    mesh         54          0.9259             1.0000                  10       0.9231            39      0.8000            5
+    ring        176          0.8182             0.3750                   8       0.8542           144      0.7500           24
+    star        281          0.8826             0.7455                  55       0.3333             3      0.9238          223
+    tree         83          0.6627             0.1923                  26       0.0000             1      0.8929           56
+
+Ringkasan A vs B:
+                          f1_fold_mean         support       
+dataset                             A       B       A      B
+model         class                                         
+Decision Tree floodlight       0.3917  0.6804   330.0  198.0
+              onos             0.4381  0.7579   324.0  209.0
+              ryu              0.4348  0.7716   396.0  426.0
+Random Forest floodlight       0.4445  0.7543   330.0  198.0
+              onos             0.4062  0.8185   324.0  209.0
+              ryu              0.3707  0.8560   396.0  426.0
+SVM           floodlight       0.4027  0.6729   330.0  198.0
+              onos             0.4776  0.8492   324.0  209.0
+              ryu              0.3576  0.8514   396.0  426.0
+
+Ringkasan recall per topologi A vs B:
+                        n_samples        overall_recall        
+dataset                        A      B              A       B
+model         topology                                        
+Decision Tree linear       330.0  239.0         0.3515  0.6276
+              mesh          54.0   54.0         0.6481  0.8889
+              ring         192.0  176.0         0.5000  0.7614
+              star         330.0  281.0         0.5515  0.8256
+              tree         144.0   83.0         0.1597  0.6867
+Random Forest linear       330.0  239.0         0.3061  0.7406
+              mesh          54.0   54.0         0.7778  0.8519
+              ring         192.0  176.0         0.5625  0.8182
+              star         330.0  281.0         0.5242  0.9075
+              tree         144.0   83.0         0.1528  0.7831
+SVM           linear       330.0  239.0         0.2939  0.7490
+              mesh          54.0   54.0         0.6852  0.9259
+              ring         192.0  176.0         0.6354  0.8182
+              star         330.0  281.0         0.5606  0.8826
+              tree         144.0   83.0         0.1806  0.6627
+[20:15:41] <<< Selesai: 04_1_confusion_f1_per_class.py (Durasi: 8s)
+
+[20:15:41] >>> Menjalankan: 05_feature_importance_mdi.py
+
+=== Feature Importance (5-fold CV, mean +/- std) — Dataset A (AHP — sebelum pipeline) ===
+Fitur                      MDI mean   MDI std   Rank
+----------------------------------------------------
+latency_ms                   0.1826    0.0105      1
+throughput_mbps              0.1772    0.0181      2
+memory_usage_mb              0.1470    0.0063      3
+cpu_usage_percent            0.1279    0.0072      4
+flow_setup_time_ms           0.1239    0.0033      5
+jitter_ms                    0.1181    0.0040      6
+nodes                        0.1143    0.0098      7 <-- PROKSI TOPOLOGI
+packet_loss_percent          0.0091    0.0008      8
+
+=== Permutation Importance (5-fold CV, out-of-sample, f1_weighted, 20 repeats) — Dataset A (AHP — sebelum pipeline) ===
+Fitur                      Perm mean   Perm std   Rank
+--------------------------------------------------------
+latency_ms                    0.0390     0.0468      1
+memory_usage_mb               0.0332     0.0288      2
+cpu_usage_percent             0.0218     0.0269      3
+throughput_mbps               0.0088     0.0610      4
+packet_loss_percent           0.0026     0.0052      5
+flow_setup_time_ms           -0.0013     0.0321      6
+jitter_ms                    -0.0073     0.0329      7
+nodes                        -0.0110     0.0193      8 <-- PROKSI TOPOLOGI
+
+Rank 'nodes' per fold (MDI)        : [7, 5, 7, 7, 4]
+Rank 'nodes' rata-rata (MDI)        : 6.0 (std=1.41)
+Rank 'nodes' per fold (Permutation) : [6, 7, 8, 6, 7]
+Rank 'nodes' rata-rata (Permutation) : 6.8 (std=0.84)
+
+=== Feature Importance (5-fold CV, mean +/- std) — Dataset B (Ground Truth — setelah pipeline) ===
+Fitur                      MDI mean   MDI std   Rank
+----------------------------------------------------
+latency_ms                   0.1991    0.0045      1
+throughput_mbps              0.1819    0.0079      2
+nodes                        0.1675    0.0136      3 <-- PROKSI TOPOLOGI
+memory_usage_mb              0.1311    0.0092      4
+cpu_usage_percent            0.1160    0.0081      5
+flow_setup_time_ms           0.1067    0.0143      6
+jitter_ms                    0.0883    0.0046      7
+packet_loss_percent          0.0095    0.0027      8
+
+=== Permutation Importance (5-fold CV, out-of-sample, f1_weighted, 20 repeats) — Dataset B (Ground Truth — setelah pipeline) ===
+Fitur                      Perm mean   Perm std   Rank
+--------------------------------------------------------
+throughput_mbps               0.1297     0.0312      1
+nodes                         0.1243     0.0492      2 <-- PROKSI TOPOLOGI
+latency_ms                    0.0970     0.0371      3
+memory_usage_mb               0.0568     0.0360      4
+flow_setup_time_ms            0.0249     0.0186      5
+cpu_usage_percent             0.0231     0.0244      6
+jitter_ms                     0.0165     0.0196      7
+packet_loss_percent           0.0001     0.0005      8
+
+Rank 'nodes' per fold (MDI)        : [2, 3, 3, 3, 3]
+Rank 'nodes' rata-rata (MDI)        : 2.8 (std=0.45)
+Rank 'nodes' per fold (Permutation) : [2, 1, 1, 1, 3]
+Rank 'nodes' rata-rata (Permutation) : 1.6 (std=0.89)
+
+=== Perbandingan Feature Importance (MDI): Dataset A vs Dataset B ===
+Fitur                       A (mean)   B (mean)    Selisih
+------------------------------------------------------------
+throughput_mbps               0.1772     0.1819    +0.0047
+latency_ms                    0.1826     0.1991    +0.0165
+packet_loss_percent           0.0091     0.0095    +0.0004
+jitter_ms                     0.1181     0.0883    -0.0298
+cpu_usage_percent             0.1279     0.1160    -0.0119
+memory_usage_mb               0.1470     0.1311    -0.0160
+flow_setup_time_ms            0.1239     0.1067    -0.0172
+nodes                         0.1143     0.1675    +0.0532 <--
+
+=== Perbandingan Feature Importance (Permutation): Dataset A vs Dataset B ===
+Fitur                       A (mean)   B (mean)    Selisih
+------------------------------------------------------------
+throughput_mbps               0.0088     0.1297    +0.1209
+latency_ms                    0.0390     0.0970    +0.0580
+packet_loss_percent           0.0026     0.0001    -0.0025
+jitter_ms                    -0.0073     0.0165    +0.0237
+cpu_usage_percent             0.0218     0.0231    +0.0014
+memory_usage_mb               0.0332     0.0568    +0.0236
+flow_setup_time_ms           -0.0013     0.0249    +0.0262
+nodes                        -0.0110     0.1243    +0.1354 <--
+
+Rank 'nodes' (MDI, berdasarkan mean): Dataset A = #7, Dataset B = #3
+Rank 'nodes' (Permutation, berdasarkan mean): Dataset A = #8, Dataset B = #2
+Perubahan importance 'nodes' (MDI, mean): +46.5%
+Perubahan importance 'nodes' (Permutation, mean): -1227.6%
+Stabilitas rank 'nodes' per fold (MDI) — Dataset A: [7, 5, 7, 7, 4]
+Stabilitas rank 'nodes' per fold (MDI) — Dataset B: [2, 3, 3, 3, 3]
+Stabilitas rank 'nodes' per fold (Permutation) — Dataset A: [6, 7, 8, 6, 7]
+Stabilitas rank 'nodes' per fold (Permutation) — Dataset B: [2, 1, 1, 1, 3]
+
+Catatan: Jika rank dan arah perubahan 'nodes' konsisten antara MDI dan permutation importance, temuan tidak bergantung pada bias MDI terhadap fitur bervariansi tinggi.
+
+Tabel MDI vs permutation importance disimpan ke /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/05_feature_importance_mdi_vs_permutation.csv
+[20:16:01] <<< Selesai: 05_feature_importance_mdi.py (Durasi: 20s)
+
+[20:16:01] >>> Menjalankan: 06_ablation_cl_vs_iflipper.py
+2026-12-05 20:16:02,092 - INFO - ======================================================================
+2026-12-05 20:16:02,092 - INFO - ABLATION: CL (pembuangan sampel) vs iFlipper (pembalikan label)
+2026-12-05 20:16:02,092 - INFO - Dataset dipakai apa adanya (A, CLEAN pasca-CL, B pasca-CL+iFlipper) - tidak ada dataset baru yang dibuat.
+2026-12-05 20:16:02,092 - INFO - ======================================================================
+2026-12-05 20:16:02,106 - INFO - Kelas label: ['floodlight', 'onos', 'ryu']
+2026-12-05 20:16:02,106 - INFO - Dataset A: 1050 sampel
+2026-12-05 20:16:02,106 - INFO - Dataset CLEAN: 833 sampel
+2026-12-05 20:16:02,106 - INFO - Dataset B: 833 sampel
+2026-12-05 20:16:07,010 - INFO - 
+--- Ringkasan mean per tahap (lihat mana yang mendorong kenaikan skor) ---
+2026-12-05 20:16:07,016 - INFO - 
+        model          metric  mean_A  mean_CLEAN  mean_B  delta_CL_only (CLEAN - A)  delta_iFlipper_only (B - CLEAN)  delta_total (B - A)
+Random Forest        Accuracy  0.4248      0.6192  0.8246                     0.1945                           0.2053               0.3998
+Random Forest Macro-precision  0.4564      0.6525  0.8300                     0.1961                           0.1775               0.3736
+Random Forest    Macro-recall  0.4283      0.6421  0.8076                     0.2138                           0.1654               0.3793
+Random Forest     Weighted F1  0.4049      0.6106  0.8224                     0.2058                           0.2118               0.4175
+Decision Tree        Accuracy  0.4305      0.5460  0.7453                     0.1156                           0.1993               0.3148
+Decision Tree Macro-precision  0.4637      0.5871  0.7523                     0.1234                           0.1652               0.2886
+Decision Tree    Macro-recall  0.4308      0.5705  0.7471                     0.1398                           0.1765               0.3163
+Decision Tree     Weighted F1  0.4222      0.5469  0.7464                     0.1246                           0.1995               0.3241
+          SVM        Accuracy  0.4448      0.6564  0.8113                     0.2117                           0.1549               0.3666
+          SVM Macro-precision  0.4666      0.6898  0.8045                     0.2232                           0.1147               0.3378
+          SVM    Macro-recall  0.4501      0.6552  0.7871                     0.2051                           0.1319               0.3370
+          SVM     Weighted F1  0.4088      0.6457  0.8085                     0.2369                           0.1627               0.3996
+2026-12-05 20:16:07,016 - INFO - 
+--- (1) CLEAN vs B : efek iFlipper murni (sampel identik, paired t-test) ---
+2026-12-05 20:16:07,017 - INFO - 
+  [Random Forest]
+2026-12-05 20:16:07,017 - INFO -   Accuracy         CLEAN=0.6192  B=0.8246  D_bar=0.2053  t(4)=6.0775  p=0.0037  p_Holm=0.0124  95% CI=[0.1115, 0.2991]
+2026-12-05 20:16:07,017 - INFO -   Macro-precision  CLEAN=0.6525  B=0.8300  D_bar=0.1775  t(4)=8.2329  p=0.0012  p_Holm=0.0095  95% CI=[0.1176, 0.2373]
+2026-12-05 20:16:07,017 - INFO -   Macro-recall     CLEAN=0.6421  B=0.8076  D_bar=0.1654  t(4)=3.7332  p=0.0202  p_Holm=0.0202  95% CI=[0.0424, 0.2885]
+2026-12-05 20:16:07,017 - INFO -   Weighted F1      CLEAN=0.6106  B=0.8224  D_bar=0.2118  t(4)=6.2437  p=0.0034  p_Holm=0.0124  95% CI=[0.1176, 0.3060]
+2026-12-05 20:16:07,017 - INFO - 
+  [Decision Tree]
+2026-12-05 20:16:07,017 - INFO -   Accuracy         CLEAN=0.5460  B=0.7453  D_bar=0.1993  t(4)=9.7767  p=0.0006  p_Holm=0.0061  95% CI=[0.1427, 0.2559]
+2026-12-05 20:16:07,017 - INFO -   Macro-precision  CLEAN=0.5871  B=0.7523  D_bar=0.1652  t(4)=11.7690  p=0.0003  p_Holm=0.0036  95% CI=[0.1262, 0.2042]
+2026-12-05 20:16:07,017 - INFO -   Macro-recall     CLEAN=0.5705  B=0.7471  D_bar=0.1765  t(4)=6.8765  p=0.0023  p_Holm=0.0124  95% CI=[0.1053, 0.2478]
+2026-12-05 20:16:07,017 - INFO -   Weighted F1      CLEAN=0.5469  B=0.7464  D_bar=0.1995  t(4)=8.8166  p=0.0009  p_Holm=0.0082  95% CI=[0.1367, 0.2623]
+2026-12-05 20:16:07,017 - INFO - 
+  [SVM]
+2026-12-05 20:16:07,017 - INFO -   Accuracy         CLEAN=0.6564  B=0.8113  D_bar=0.1549  t(4)=7.9074  p=0.0014  p_Holm=0.0097  95% CI=[0.1005, 0.2093]
+2026-12-05 20:16:07,017 - INFO -   Macro-precision  CLEAN=0.6898  B=0.8045  D_bar=0.1147  t(4)=6.6061  p=0.0027  p_Holm=0.0124  95% CI=[0.0665, 0.1629]
+2026-12-05 20:16:07,017 - INFO -   Macro-recall     CLEAN=0.6552  B=0.7871  D_bar=0.1319  t(4)=10.4045  p=0.0005  p_Holm=0.0053  95% CI=[0.0967, 0.1671]
+2026-12-05 20:16:07,017 - INFO -   Weighted F1      CLEAN=0.6457  B=0.8085  D_bar=0.1627  t(4)=7.1138  p=0.0021  p_Holm=0.0124  95% CI=[0.0992, 0.2262]
+2026-12-05 20:16:07,018 - INFO - 
+--- (2) A vs CLEAN : efek pembuangan sampel murni (unpaired/Welch) ---
+2026-12-05 20:16:07,018 - INFO - 
+  [Random Forest]
+2026-12-05 20:16:07,018 - INFO -   Accuracy         A=0.4248 (n=5)  CLEAN=0.6192 (n=5)  D_bar=0.1945  t=3.3796  p=0.0098  p_Holm=0.0886
+2026-12-05 20:16:07,018 - INFO -   Macro-precision  A=0.4564 (n=5)  CLEAN=0.6525 (n=5)  D_bar=0.1961  t=2.7866  p=0.0255  p_Holm=0.1277
+2026-12-05 20:16:07,018 - INFO -   Macro-recall     A=0.4283 (n=5)  CLEAN=0.6421 (n=5)  D_bar=0.2138  t=4.2269  p=0.0029  p_Holm=0.0348
+2026-12-05 20:16:07,018 - INFO -   Weighted F1      A=0.4049 (n=5)  CLEAN=0.6106 (n=5)  D_bar=0.2058  t=3.1980  p=0.0127  p_Holm=0.0886
+2026-12-05 20:16:07,018 - INFO - 
+  [Decision Tree]
+2026-12-05 20:16:07,018 - INFO -   Accuracy         A=0.4305 (n=5)  CLEAN=0.5460 (n=5)  D_bar=0.1156  t=1.9934  p=0.0817  p_Holm=0.2284
+2026-12-05 20:16:07,018 - INFO -   Macro-precision  A=0.4637 (n=5)  CLEAN=0.5871 (n=5)  D_bar=0.1234  t=1.7357  p=0.1228  p_Holm=0.2284
+2026-12-05 20:16:07,018 - INFO -   Macro-recall     A=0.4308 (n=5)  CLEAN=0.5705 (n=5)  D_bar=0.1398  t=2.5512  p=0.0343  p_Holm=0.1372
+2026-12-05 20:16:07,018 - INFO -   Weighted F1      A=0.4222 (n=5)  CLEAN=0.5469 (n=5)  D_bar=0.1246  t=2.0379  p=0.0761  p_Holm=0.2284
+2026-12-05 20:16:07,018 - INFO - 
+  [SVM]
+2026-12-05 20:16:07,018 - INFO -   Accuracy         A=0.4448 (n=5)  CLEAN=0.6564 (n=5)  D_bar=0.2117  t=3.5067  p=0.0089  p_Holm=0.0886
+2026-12-05 20:16:07,018 - INFO -   Macro-precision  A=0.4666 (n=5)  CLEAN=0.6898 (n=5)  D_bar=0.2232  t=3.0830  p=0.0151  p_Holm=0.0908
+2026-12-05 20:16:07,018 - INFO -   Macro-recall     A=0.4501 (n=5)  CLEAN=0.6552 (n=5)  D_bar=0.2051  t=3.7355  p=0.0063  p_Holm=0.0694
+2026-12-05 20:16:07,018 - INFO -   Weighted F1      A=0.4088 (n=5)  CLEAN=0.6457 (n=5)  D_bar=0.2369  t=3.3614  p=0.0099  p_Holm=0.0886
+2026-12-05 20:16:07,022 - INFO - 
+Hasil lengkap : /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/06_ablation_cl_vs_iflipper.json
+2026-12-05 20:16:07,022 - INFO - Ringkasan CSV : /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/results/06_ablation_summary.csv
+[20:16:07] <<< Selesai: 06_ablation_cl_vs_iflipper.py (Durasi: 6s)
+
+==================================================
+Seluruh pipeline selesai dengan sukses: Sat Dec  5 08:16:07 PM WIB 2026
+Log tersimpan di: /media/dzaky/Data/TESISASLI/code/newcode/sdn-all-data/code/logs/pipeline_20261205_201319.log
+==================================================
